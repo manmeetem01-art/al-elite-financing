@@ -191,3 +191,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for cabinet projects: measure and count, test whether the boxes are worth keeping, compare reface and replace quotes on the same lines, and work out what to finance.",
     bullets=["Door, drawer and linear-foot counter", "Reface-or-replace test", "Quote comparison on 11 lines", "Amount-to-finance and lender questions"],
 ))
+
+def body_fence(d):
+    d.section("Measure the runs and gates", "Step 1 of 5")
+    d.fields([("Total fence length (linear ft)", None), ("Fence height (ft)", None), ("Walk gates (count)", None), ("Drive gates (count)", None)])
+    d.table(["Run", "Length (ft)", "Slope / rock / trees?", "Old fence to remove?"], ["Front", "Left side", "Right side", "Back", "Corner / return", "Other"])
+    d.callout("Tip", "Walk the line with a measuring wheel or tape and write each run separately. Quotes are per linear foot, and gates are usually priced on top.")
+
+    d.section("Material and style", "Step 2 of 5")
+    d.tick_grid(["Wood privacy", "Chain link", "Vinyl", "Aluminum / ornamental", "Composite", "Pool-code compliant", "Needs HOA approval", "Pets or kids to contain"])
+    d.fields([("HOA or city height / style limit", None), ("Property line confirmed by (plat / survey)", None), ("Permit needed? Who pulls it?", None), ("Utilities marked (811) before digging?", None)])
+    d.callout("Check first", "Get HOA approval in writing and confirm the boundary before you sign. A fence that has to move after funding costs time and money.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Material, height, post spacing", "Price per linear foot", "Gates included", "Removal and haul-away", "Permit and survey", "Deposit and when balance is due", "Start date and duration", "Warranty (materials and labour)", "Cash price vs financed price", "Total price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? What is the deposit and when is the balance due?")
+
+    d.section("Amount to finance", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Extras not in the quote (removal, permit, survey, stain)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Offer", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Fence company plan", "Independent lender 1", "Independent lender 2", "Home equity (larger jobs)"])
+    d.h2("If your credit is on the lower side")
+    d.check(["Reduced scope (front and sides first, back next year)", "Checked options with a soft-pull pre-qualification first", "Co-applicant with stronger credit (if available)", "Income documents ready", "Avoided 'no credit check' / 'guaranteed approval' offers"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/fence-financing/ reaches lenders who fund fence and outdoor projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="fence-quote-financing-worksheet", blog="/blog/fence-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Fence Quote and Financing Worksheet", tag="Fence worksheet", kicker="Free worksheet · fence quotes and financing",
+              title_lines=["Fence Quote and", "Financing Worksheet"],
+              subtitle="Measure your runs and gates, check HOA and boundary rules, compare three fence quotes on the same lines and work out what to finance.",
+              inside=["Run and gate measuring sheet", "Material and HOA checklist", "Quote comparison table", "Amount-to-finance calculator", "Lower-credit steps", "Lender questions and decision"], body=body_fence),
+    headline="Measure the yard, compare three fence quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for fence projects: measure the runs and gates, compare quotes line by line, check the extras, and calculate the amount to finance and the payment.",
+    bullets=["Run and gate measuring sheet", "Quote comparison on 11 lines", "Extras and HOA checklist", "Amount-to-finance and lender questions"],
+))

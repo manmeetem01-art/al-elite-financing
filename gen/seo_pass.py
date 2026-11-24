@@ -27,6 +27,7 @@ S = {
     "trane_fin": ("Trane: residential financing", "https://www.trane.com/residential/en/pricing/financing/"),
     "carrier_fin": ("Carrier: HVAC financing", "https://www.carrier.com/us/en/residential/homeowner-resources/financing/"),
     "angi_reface": ("Angi: refacing vs replacing kitchen cabinets, cost guide vs replacing kitchen cabinets", "https://www.angi.com/articles/reface-cabinets-or-replace-them.htm"),
+    "angi_fence": ("Angi: fence installation cost guide", "https://angi.com/articles/how-much-does-fence-installation-cost.htm"),
     "homeguide_reface": ("HomeGuide: cabinet refacing cost", "https://www.homeguide.com/costs/cabinet-refacing-cost"),
     "achr": ("ACHR News: homeowners planning to finance projects", "https://achrnews.com/articles/144272-more-than-25-of-surveyed-homeowners-plan-to-finance-home-improvement-projects-by-borrowing-from-contractor"),
 }
@@ -63,6 +64,7 @@ PAGE_SOURCES = {
     "/tools/hvac-financing-calculator/": ["doe_wap", "trane_fin", "carrier_fin", "acr"],
     "/blog/heat-pump-tax-credit-2026/": ["irs_obbb", "doe_wap", "acr"],
     "/blog/ice-dams-removal-cost-insurance-prevention/": ["irs_obbb", "doe_wap", "ftc_contractor"],
+    "/blog/fence-companies-that-offer-financing/": ["angi_fence", "ftc_contractor"],
     "/blog/cabinet-refacing-cost-vs-replacing/": ["angi_reface", "homeguide_reface", "ftc_contractor"],
     "/tools/pool-loan-calculator/": ["ftc_contractor", "acr"],
     "/tools/fence-cost-calculator/": ["ftc_contractor", "acr"],
@@ -234,6 +236,12 @@ def apply(pages_by_path):
     add_related("/hvac-financing/bad-credit-hvac-financing/", ("HVAC financing calculator", "/tools/hvac-financing-calculator/"))
     add_related("/pool-financing/", ("Pool loan calculator", "/tools/pool-loan-calculator/"))
     add_related("/fence-financing/", ("Fence cost calculator", "/tools/fence-cost-calculator/"))
+    FC = ("Fence companies that offer financing", "/blog/fence-companies-that-offer-financing/")
+    add_related("/fence-financing/", FC)
+    add_related("/blog/how-much-does-a-fence-cost/", FC)
+    add_related("/tools/fence-cost-calculator/", FC)
+    add_related("/fence-and-deck-financing/", FC)
+    add_related("/blog/window-companies-that-offer-financing/", FC)
     add_related("/generator-financing/", ("Generator sizing calculator", "/tools/generator-sizing-calculator/"))
     add_related("/solar-financing/", ("Solar loan calculator", "/tools/solar-loan-calculator/"))
     add_related("/contractor-business-loans/invoice-factoring/", ("Factoring calculator", "/tools/factoring-calculator/"))
