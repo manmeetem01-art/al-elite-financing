@@ -27,6 +27,7 @@ S = {
     "trane_fin": ("Trane: residential financing", "https://www.trane.com/residential/en/pricing/financing/"),
     "carrier_fin": ("Carrier: HVAC financing", "https://www.carrier.com/us/en/residential/homeowner-resources/financing/"),
     "angi_reface": ("Angi: refacing vs replacing kitchen cabinets, cost guide vs replacing kitchen cabinets", "https://www.angi.com/articles/reface-cabinets-or-replace-them.htm"),
+    "angi_floor": ("Angi: flooring installation cost guide", "https://angi.com/articles/how-much-should-my-new-floor-cost.htm"),
     "angi_fence": ("Angi: fence installation cost guide", "https://angi.com/articles/how-much-does-fence-installation-cost.htm"),
     "homeguide_reface": ("HomeGuide: cabinet refacing cost", "https://www.homeguide.com/costs/cabinet-refacing-cost"),
     "achr": ("ACHR News: homeowners planning to finance projects", "https://achrnews.com/articles/144272-more-than-25-of-surveyed-homeowners-plan-to-finance-home-improvement-projects-by-borrowing-from-contractor"),
@@ -64,6 +65,7 @@ PAGE_SOURCES = {
     "/tools/hvac-financing-calculator/": ["doe_wap", "trane_fin", "carrier_fin", "acr"],
     "/blog/heat-pump-tax-credit-2026/": ["irs_obbb", "doe_wap", "acr"],
     "/blog/ice-dams-removal-cost-insurance-prevention/": ["irs_obbb", "doe_wap", "ftc_contractor"],
+    "/blog/flooring-companies-that-offer-financing/": ["angi_floor", "ftc_contractor"],
     "/blog/fence-companies-that-offer-financing/": ["angi_fence", "ftc_contractor"],
     "/blog/cabinet-refacing-cost-vs-replacing/": ["angi_reface", "homeguide_reface", "ftc_contractor"],
     "/tools/pool-loan-calculator/": ["ftc_contractor", "acr"],
@@ -237,6 +239,9 @@ def apply(pages_by_path):
     add_related("/pool-financing/", ("Pool loan calculator", "/tools/pool-loan-calculator/"))
     add_related("/fence-financing/", ("Fence cost calculator", "/tools/fence-cost-calculator/"))
     FC = ("Fence companies that offer financing", "/blog/fence-companies-that-offer-financing/")
+    FL = ("Flooring companies that offer financing", "/blog/flooring-companies-that-offer-financing/")
+    for _fp in ("/flooring-financing/", "/home-improvement-financing/", "/remodel-financing/", "/blog/how-much-does-a-kitchen-remodel-cost/", "/blog/how-much-does-a-bathroom-remodel-cost/", "/blog/window-companies-that-offer-financing/"):
+        add_related(_fp, FL)
     add_related("/fence-financing/", FC)
     add_related("/blog/how-much-does-a-fence-cost/", FC)
     add_related("/tools/fence-cost-calculator/", FC)

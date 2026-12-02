@@ -229,3 +229,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for fence projects: measure the runs and gates, compare quotes line by line, check the extras, and calculate the amount to finance and the payment.",
     bullets=["Run and gate measuring sheet", "Quote comparison on 11 lines", "Extras and HOA checklist", "Amount-to-finance and lender questions"],
 ))
+
+def body_flooring(d):
+    d.section("Measure every room", "Step 1 of 5")
+    d.fields([("Total area (sq ft)", None), ("Waste allowance (%)", None), ("Total to order (sq ft)", None), ("Stairs (count)", None)])
+    d.table(["Room", "Length x width (ft)", "Sq ft", "Old floor to remove?"], ["Living room", "Kitchen", "Hall / entry", "Bedroom 1", "Bedroom 2", "Bathroom", "Other"])
+    d.callout("Tip", "Measure each room separately and ask the installer to state the waste allowance. Boxes ordered later may not match the first batch.")
+
+    d.section("Material and subfloor", "Step 2 of 5")
+    d.tick_grid(["Hardwood", "Luxury vinyl plank", "Laminate", "Tile", "Carpet", "Needs subfloor check", "Stairs included", "Pets or kids in the home"])
+    d.fields([("Old floor type", None), ("Subfloor condition / moisture notes", None), ("Underlayment or pad needed?", None), ("Trim and transitions (count)", None)])
+    d.callout("Check first", "Subfloor problems often show up only after the old floor is removed. Ask what the price does if the subfloor needs repair.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Material, brand and grade", "Price per sq ft (material)", "Installer labour per sq ft", "Old floor removal and disposal", "Subfloor prep / levelling", "Underlayment, trim, transitions", "Stairs", "Furniture moving", "Deposit and when balance is due", "Warranty (product and labour)", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Does the plan cover installation, removal and subfloor, or only the material?")
+
+    d.section("Amount to finance", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Extras not in the quote (subfloor, trim, stairs, removal)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Offer", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Store plan / card", "Independent lender 1", "Independent lender 2", "Home equity (larger jobs)"])
+    d.h2("If you use a 'no interest if paid in full' plan")
+    d.check(["Deferred or waived interest? (circle one in the terms)", "Promotional end date written down", "Monthly amount needed to clear the balance in time", "Automatic payment set up above the minimum", "APR after the promotion known"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/flooring-financing/ reaches lenders who fund interior projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="flooring-quote-financing-worksheet", blog="/blog/flooring-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Flooring Quote and Financing Worksheet", tag="Flooring worksheet", kicker="Free worksheet · flooring quotes and financing",
+              title_lines=["Flooring Quote and", "Financing Worksheet"],
+              subtitle="Measure every room with a waste allowance, list the hidden extras, compare three flooring quotes on the same lines and work out what to finance.",
+              inside=["Room-by-room measuring sheet", "Material and subfloor checklist", "Quote comparison table", "Amount-to-finance calculator", "Promotional-plan checks", "Lender questions and decision"], body=body_flooring),
+    headline="Measure every room, compare three flooring quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for new floors: measure each room with a waste allowance, compare quotes line by line, list the hidden extras, and calculate the amount to finance and the payment.",
+    bullets=["Room-by-room square-foot sheet", "Quote comparison on 12 lines", "Hidden extras checklist", "Amount-to-finance and lender questions"],
+))
