@@ -343,3 +343,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a new garage door: size the opening, choose style and insulation, compare quotes line by line, and decide whether to finance, use a card or pay cash.",
     bullets=["Opening and door size sheet", "Quote comparison on 12 lines", "Opener and extras checklist", "Finance, card or cash decision guide"],
 ))
+
+def body_siding(d):
+    d.section("Measure the house", "Step 1 of 5")
+    d.fields([("Wall area to cover (sq ft)", None), ("Number of stories", None), ("Windows and doors (count)", None), ("Gables / dormers (count)", None)])
+    d.table(["Item", "Current", "Wanted", "Notes"], ["Material", "Colour / profile", "Insulated backing?", "Trim and soffit", "House wrap / flashing", "Old siding removal", "Gutters or windows to remove"])
+    d.callout("Tip", "Measure the house and the headroom before you call. Quotes are for a size and a model, and extras like insulation and windows are priced separately.")
+
+    d.section("Repair or replace?", "Step 2 of 5")
+    d.tick_grid(["Storm or hail damage", "Cracked or warped panels", "Rot under siding", "Moisture inside walls", "Fading or peeling", "High energy bills", "Pest damage"])
+    d.fields([("Repair quote", None), ("Replacement quote", None), ("Insurance claim filed? (Y/N)", None), ("Age of the current siding", None)])
+    d.callout("Check first", "If damage is storm related, file the insurance claim before signing a contract.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Material and brand", "Colour / profile", "Square feet covered", "Trim and soffit", "House wrap and flashing", "Removal of old siding", "Labour", "Deposit and when balance is due", "Install date", "Warranty (product, labour)", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? What is the minimum amount your plan finances?")
+
+    d.section("Finance, card or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Extras not in the quote (rot repair, trim, permits)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Company plan / store card", "Independent lender", "Card with promotional rate", "Cash / savings"])
+    d.h2("If you use a 'no interest if paid in full' offer")
+    d.check(["Deferred or waived interest? (circle one in the terms)", "Promotional end date written down", "Monthly amount needed to clear the balance in time", "Automatic payment set up above the minimum", "APR after the promotion known"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Repair only", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/siding-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="siding-quote-financing-worksheet", blog="/blog/siding-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Siding Quote and Financing Worksheet", tag="Siding worksheet", kicker="Free worksheet · siding quotes and financing",
+              title_lines=["Siding Quote and", "Financing Worksheet"],
+              subtitle="Measure wall area, check repair or replace, compare three quotes on the same lines and choose between a plan, your own loan or cash.",
+              inside=["Square footage and material sheet", "Repair or replace check", "Quote comparison table", "Finance or cash calculator", "Promotional-plan checks", "Lender questions and decision"], body=body_siding),
+    headline="Measure the house, compare three siding quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for new siding: estimate square footage, choose a material, compare quotes line by line, and decide how to pay.",
+    bullets=["Square footage and material sheet", "Quote comparison on 12 lines", "Extras and prep checklist", "Plan, own loan or cash decision guide"],
+))

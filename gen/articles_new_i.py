@@ -319,4 +319,63 @@ GARAGE = dict(
     related=[("Garage door financing", "/garage-door-financing/"), ("Window companies that offer financing", "/blog/window-companies-that-offer-financing/"), ("Siding financing", "/siding-financing/"), ("Deck companies that offer financing", "/blog/deck-companies-that-offer-financing/"), ("Home improvement financing", "/home-improvement-financing/")],
 )
 
-ARTICLES_I = [CABINETS, FENCE, FLOORING, DECK, GARAGE]
+SIDING = dict(
+    path="/blog/siding-companies-that-offer-financing/", date="2026-12-03",
+    crumbs=[HOME, BLOG, ("Siding companies that offer financing", "/blog/siding-companies-that-offer-financing/")],
+    eyebrow="Homeowner guide", h1="Siding companies that offer financing: how plans work, what new siding costs and how to compare offers",
+    title="Siding Companies That Offer Financing: Plans & Costs (2026)",
+    meta="Which siding companies offer financing, how their plans work, what vinyl, fiber cement and wood siding cost, and how to compare a company plan with your own loan.",
+    answer="Many siding companies offer financing through a lender partner or a promotional plan, especially larger installers selling whole-house jobs. A national guide puts the average siding replacement near $11,536, so most jobs are big enough to qualify for an installment loan. If a company does not finance, you can still pay it like cash with your own loan. Compare the cash price, the APR after any promotional period and the total repaid, not just the monthly payment.",
+    money_page=("financing for new siding", "/siding-financing/"), project="Siding",
+    lead_magnet=dict(audience="homeowner", slug="siding-quote-financing-worksheet", title="Siding Quote and Financing Worksheet", pages=6,
+        headline="Measure the house, compare three siding quotes and <em>work out what to finance</em>",
+        pitch="A free fillable worksheet for new siding: estimate square footage, choose a material, compare quotes line by line and decide how to pay.",
+        bullets=["Square footage and material sheet", "Quote comparison on 12 lines", "Extras and prep checklist", "Plan, own loan or cash decision guide"],
+        file="/resources/siding-quote-financing-worksheet.pdf", cover="/resources/siding-quote-financing-worksheet-cover.jpg", mockup="/resources/siding-quote-financing-worksheet-mockup.jpg"),
+    sections=[
+        ("Do siding companies offer financing?", """<p>Many do. Siding is a large, whole-house purchase, and the bigger installers usually enroll with one or more lenders or run a promotional plan to close sales. Smaller crews may quote the job and take a deposit and balance, with no plan at all. Window, roofing and siding companies often sell together, so the same lender partner may cover several exterior jobs.</p>
+<p>Because the typical ticket is five figures, the options are broader than for a small repair:</p>
+<ul><li><strong>The company's lender partner</strong>, offered at the quote, often with a soft-pull pre-qualification first.</li><li><strong>Your own unsecured loan</strong>, which pays the company like cash and may earn a cash-price discount.</li><li><strong>A home equity loan or HELOC</strong> for a whole-house job, if you have equity and time to close.</li><li><strong>Savings plus a smaller loan</strong> for part of the cost.</li></ul>"""),
+        ("How a siding company's financing plan works", """<p>The lender approves you, sets the rate and term, and pays the company, usually in stages or at completion. You repay the lender monthly. Check these details:</p>
+<ul><li><strong>Deferred or waived interest.</strong> 'No interest if paid in full' plans often charge interest on the original amount if any balance remains at the end of the promotion. Ask which kind it is.</li><li><strong>Price differences.</strong> Some companies quote a higher price when you use their plan, because the lender charges them a fee. Ask for the cash price and the financed price in writing.</li><li><strong>When the company is paid.</strong> Paying a large deposit up front is a warning sign; many states limit deposits.</li></ul>
+<p>Our guide to <a href="/blog/window-companies-that-offer-financing/">how contractor promotional plans are priced</a> explains why a 0% offer can cost more than a standard loan.</p>"""),
+        ("What you are actually financing: typical siding costs", """<p>One national cost guide puts the average siding replacement at about $11,536, with most projects between roughly $5,567 and $17,651. Material is the biggest lever, and labor typically runs $1 to $4 per square foot. Permits may add $150 to $1,500.</p>
+<div class='tbl'><table><thead><tr><th>Material</th><th class='num'>Typical cost per sq ft</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Vinyl</td><td class='num'>$3 to $12</td><td>Most common; lowest upkeep</td></tr>
+<tr><td>Engineered wood</td><td class='num'>$1 to $6</td><td>Looks like wood, paint required</td></tr>
+<tr><td>Wood</td><td class='num'>$1 to $15</td><td>Most upkeep; wide spread</td></tr>
+<tr><td>Aluminum</td><td class='num'>$3 to $6</td><td>Dents more easily</td></tr>
+<tr><td>Steel</td><td class='num'>$4 to $16</td><td>Durable, higher cost</td></tr>
+<tr><td>Fiber cement</td><td class='num'>$5 to $14</td><td>Fire and pest resistant, heavy</td></tr>
+<tr><td>Stucco</td><td class='num'>$7 to $9</td><td>Climate dependent</td></tr>
+<tr><td>Brick</td><td class='num'>$10 to $20</td><td>Longest life, highest cost</td></tr>
+</tbody></table></div><p class='cap'>Ranges from the Angi siding cost guide linked in the sources below; the guide's text and tables differ for some materials. Your quote depends on house size, stories, material, trim, insulation, removal of old siding and region.</p>
+<p>Lines that move the total: removing and disposing of old siding, house wrap and sheathing repair, trim and soffit, insulation backing, and gutters or windows that must be taken off and reinstalled.</p>"""),
+        ("What it costs to finance siding: a worked example", f"""<p>Take a hypothetical whole-house vinyl job quoted at $11,500 (an illustrative figure within the range above, not an offer). Three ways of paying could look like this.</p>
+<div class='tbl'><table><thead><tr><th>Route</th><th class='num'>Amount</th><th>Terms</th><th class='num'>Monthly</th><th class='num'>Total repaid</th></tr></thead><tbody>
+<tr><td>Company plan, interest-free if cleared in 18 months</td><td class='num'>{money(11500, False)}</td><td>18 mo, paid in full</td><td class='num'>{money(11500 / 18, False)}</td><td class='num'>{money(11500, False)}</td></tr>
+<tr><td>Lender-partner loan</td><td class='num'>{money(11500, False)}</td><td>10.99%, 60 mo</td><td class='num'>{pm(11500, 10.99, 60)}</td><td class='num'>{money(payment(11500, 10.99, 60) * 60, False)}</td></tr>
+<tr><td>Your own loan, 4% cash discount</td><td class='num'>{money(11500 * 0.96, False)}</td><td>9.99%, 48 mo</td><td class='num'>{pm(11500 * 0.96, 9.99, 48)}</td><td class='num'>{money(payment(11500 * 0.96, 9.99, 48) * 48, False)}</td></tr>
+</tbody></table></div><p class='cap'>Hypothetical rates and a cash discount that is not guaranteed; standard amortization, no fees. Your APR depends on your credit, income and the lender.</p>
+<p>The interest-free route is cheapest only if you can clear every dollar inside the window. If not, a fixed loan, or your own loan with a cash discount, can cost less overall than missing a deferred-interest deadline.</p>"""),
+        ("Storm damage and insurance", """<p>If hail or wind damaged the siding, an insurance claim may cover part of the cost. File the claim before you sign a contract, get the adjuster's scope in writing and be wary of anyone who offers to 'waive your deductible', which can be illegal in many states. Financing can then cover the deductible or any upgrades beyond the insurer's scope.</p>"""),
+        ("How to find siding companies near you that finance", f"""<p>Call two or three local siding companies and ask: do you offer financing, through which lender, and is the pre-qualification a soft pull? Get an itemized written quote (material, color, trim, house wrap, removal, permits) before financing comes up, so you can compare it against a cash or own-loan price.</p>
+<p>If you are in one of the metros we cover, our local pages include state licensing notes and local financing context:</p><ul class="inline-links">{CITY_LINKS_I}</ul>
+<p>You can also request options through our page on <a href="/siding-financing/">financing for new siding</a>. We are a matching service, not a lender: your request goes to lenders that fund home projects in your state, and each lender decides on its own terms.</p>"""),
+        ("If the company doesn't finance, or you're declined", """<p>Check your own options with a soft-pull pre-qualification, then pay the company like cash. If you are declined, a smaller scope (the weather-facing walls first), a co-applicant, a longer term or a home equity product can change the answer. Our <a href="/home-improvement-financing/">home improvement financing</a> guide compares the routes.</p>"""),
+        ("Vetting the siding company", """<p>Check the state or local license where one is required, confirm liability and workers' compensation insurance, and ask for local references and recent jobs. Ask about the manufacturer's warranty and the installer's workmanship warranty, and how the company handles water barriers and flashing, since poor flashing is a common cause of later rot. The FTC's <a href="https://consumer.ftc.gov/articles/hiring-contractor" rel="nofollow noopener">guide to hiring a contractor</a> is a good checklist. Get scope, product, color, schedule and warranty in writing, and never pay the full amount before the work is complete.</p>"""),
+        ("Questions to ask the siding company", """<ol><li>Do you offer financing, and through which lender?</li><li>Is the promotional interest deferred or waived, and what is the APR after it ends?</li><li>Is the price the same for cash, my own lender and your plan?</li><li>Are removal, house wrap, trim and permits included?</li><li>What is the manufacturer's warranty, and what is your workmanship warranty?</li><li>How will you handle rot or damage found under the old siding?</li><li>What deposit do you require, and when is the balance due?</li></ol>"""),
+        ("Questions to ask every lender", """<ol><li>What is the APR including fees, and is the rate fixed?</li><li>Is there an origination fee, and is it deducted from the loan?</li><li>Is any promotional period deferred interest or waived interest?</li><li>Is there a prepayment penalty?</li><li>When is the contractor paid, and when does my first payment start?</li><li>Does checking my options use a soft or hard credit inquiry?</li></ol>"""),
+    ],
+    faqs=[
+        ("Do siding companies offer financing?", "Many do, through a lender partner or promotional plan, especially larger installers. Smaller crews may not, but you can pay them like cash with your own loan."),
+        ("Can you finance new siding?", "Yes, through a company plan, an unsecured personal loan or, for a whole-house job, a home equity loan or HELOC."),
+        ("How much does new siding cost?", "A national guide puts the average replacement near $11,536, with most projects between about $5,567 and $17,651, depending on material and house size."),
+        ("Can I finance siding with bad credit?", "Sometimes, with a smaller scope, a higher APR or a co-applicant. Avoid 'no credit check' and 'guaranteed approval' offers, which tend to be the most expensive."),
+        ("Is 'no interest if paid in full' siding financing really free?", "Only if you clear the entire balance before the promotional period ends. Many of these offers charge deferred interest on the original amount if any balance remains."),
+        ("Will insurance pay for siding after a storm?", "It may, if the damage is covered and a claim is approved. File the claim before signing a contract, and use financing only for the deductible or upgrades."),
+    ],
+    related=[("Siding financing", "/siding-financing/"), ("Siding replacement cost", "/blog/siding-replacement-cost/"), ("Window companies that offer financing", "/blog/window-companies-that-offer-financing/"), ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/"), ("Home improvement financing", "/home-improvement-financing/")],
+)
+
+ARTICLES_I = [CABINETS, FENCE, FLOORING, DECK, GARAGE, SIDING]
