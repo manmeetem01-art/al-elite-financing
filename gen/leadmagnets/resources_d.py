@@ -305,3 +305,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a new deck: size it, choose materials, compare builder quotes line by line, check permits and extras, and calculate the amount to finance and the payment.",
     bullets=["Deck size and design sheet", "Quote comparison on 12 lines", "Permit and extras checklist", "Amount-to-finance and lender questions"],
 ))
+
+def body_garage(d):
+    d.section("Measure the opening", "Step 1 of 5")
+    d.fields([("Opening width (ft/in)", None), ("Opening height (ft/in)", None), ("Headroom above the opening (in)", None), ("Single door, double door or two doors?", None)])
+    d.table(["Item", "Current", "Wanted", "Notes"], ["Door material", "Insulation", "Windows", "Colour / style", "Opener type", "Wi-Fi / smart features", "Tracks and springs"])
+    d.callout("Tip", "Measure the opening and the headroom before you call. Quotes are for a size and a model, and extras like insulation and windows are priced separately.")
+
+    d.section("Repair or replace?", "Step 2 of 5")
+    d.tick_grid(["Broken spring", "Door off track", "Sensor fault", "Opener failing", "Dented or rotted panels", "Poor insulation", "Door will not close"])
+    d.fields([("Repair quote", None), ("Replacement quote", None), ("Repair as % of replacement", None), ("Age of the current door", None)])
+    d.callout("Check first", "Get a repair quote alongside the replacement quote. A repair that costs about half a new door is the case for replacing.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Door model and material", "Insulation value", "Windows / style", "Opener and features", "Tracks, springs, hardware", "Removal of old door", "Labour", "Deposit and when balance is due", "Install date", "Warranty (door, springs, labour)", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? What is the minimum amount your plan finances?")
+
+    d.section("Finance, card or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Extras not in the quote (opener, insulation, removal)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Company plan / store card", "Independent lender", "Card with promotional rate", "Cash / savings"])
+    d.h2("If you use a 'no interest if paid in full' offer")
+    d.check(["Deferred or waived interest? (circle one in the terms)", "Promotional end date written down", "Monthly amount needed to clear the balance in time", "Automatic payment set up above the minimum", "APR after the promotion known"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Repair only", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/garage-door-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="garage-door-quote-financing-worksheet", blog="/blog/garage-door-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Garage Door Quote and Financing Worksheet", tag="Garage door worksheet", kicker="Free worksheet · garage door quotes and financing",
+              title_lines=["Garage Door Quote and", "Financing Worksheet"],
+              subtitle="Measure the opening, decide repair or replace, compare three quotes on the same lines and choose between a plan, a card or cash.",
+              inside=["Opening and door size sheet", "Repair or replace check", "Quote comparison table", "Finance, card or cash calculator", "Promotional-plan checks", "Lender questions and decision"], body=body_garage),
+    headline="Measure the opening, compare three garage door quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for a new garage door: size the opening, choose style and insulation, compare quotes line by line, and decide whether to finance, use a card or pay cash.",
+    bullets=["Opening and door size sheet", "Quote comparison on 12 lines", "Opener and extras checklist", "Finance, card or cash decision guide"],
+))

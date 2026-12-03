@@ -27,6 +27,7 @@ S = {
     "trane_fin": ("Trane: residential financing", "https://www.trane.com/residential/en/pricing/financing/"),
     "carrier_fin": ("Carrier: HVAC financing", "https://www.carrier.com/us/en/residential/homeowner-resources/financing/"),
     "angi_reface": ("Angi: refacing vs replacing kitchen cabinets, cost guide vs replacing kitchen cabinets", "https://www.angi.com/articles/reface-cabinets-or-replace-them.htm"),
+    "angi_garage": ("Angi: garage door replacement cost", "https://angi.com/articles/garage-door-replacement-cost.htm"),
     "angi_deck": ("Angi: cost to build a deck", "https://angi.com/articles/how-much-does-it-cost-build-deck.htm"),
     "angi_floor": ("Angi: flooring installation cost guide", "https://angi.com/articles/how-much-should-my-new-floor-cost.htm"),
     "angi_fence": ("Angi: fence installation cost guide", "https://angi.com/articles/how-much-does-fence-installation-cost.htm"),
@@ -66,6 +67,7 @@ PAGE_SOURCES = {
     "/tools/hvac-financing-calculator/": ["doe_wap", "trane_fin", "carrier_fin", "acr"],
     "/blog/heat-pump-tax-credit-2026/": ["irs_obbb", "doe_wap", "acr"],
     "/blog/ice-dams-removal-cost-insurance-prevention/": ["irs_obbb", "doe_wap", "ftc_contractor"],
+    "/blog/garage-door-companies-that-offer-financing/": ["angi_garage", "ftc_contractor"],
     "/blog/deck-companies-that-offer-financing/": ["angi_deck", "ftc_contractor"],
     "/blog/flooring-companies-that-offer-financing/": ["angi_floor", "ftc_contractor"],
     "/blog/fence-companies-that-offer-financing/": ["angi_fence", "ftc_contractor"],
@@ -241,6 +243,9 @@ def apply(pages_by_path):
     add_related("/pool-financing/", ("Pool loan calculator", "/tools/pool-loan-calculator/"))
     add_related("/fence-financing/", ("Fence cost calculator", "/tools/fence-cost-calculator/"))
     FC = ("Fence companies that offer financing", "/blog/fence-companies-that-offer-financing/")
+    GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
+    for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
+        add_related(_gp, GD)
     DK = ("Deck companies that offer financing", "/blog/deck-companies-that-offer-financing/")
     for _dp in ("/deck-financing/", "/fence-financing/", "/landscaping-financing/", "/home-improvement-financing/", "/blog/fence-companies-that-offer-financing/", "/blog/how-much-does-a-fence-cost/"):
         add_related(_dp, DK)
