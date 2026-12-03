@@ -267,3 +267,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for new floors: measure each room with a waste allowance, compare quotes line by line, list the hidden extras, and calculate the amount to finance and the payment.",
     bullets=["Room-by-room square-foot sheet", "Quote comparison on 12 lines", "Hidden extras checklist", "Amount-to-finance and lender questions"],
 ))
+
+def body_deck(d):
+    d.section("Size and design the deck", "Step 1 of 5")
+    d.fields([("Deck length x width (ft)", None), ("Total area (sq ft)", None), ("Height above ground (ft)", None), ("Attached to the house? (ledger)", None)])
+    d.table(["Feature", "Needed?", "Length / count", "Notes"], ["Railings (linear ft)", "Stairs (steps)", "Gate / privacy screen", "Built-in seating or planters", "Lighting", "Cover or pergola", "Old deck removal"])
+    d.callout("Tip", "Sketch the footprint and mark doors, windows and slopes. Builders price by square foot, then add railings, stairs and extras as separate lines.")
+
+    d.section("Materials and rules", "Step 2 of 5")
+    d.tick_grid(["Pressure-treated wood", "Cedar", "Composite", "PVC / capped", "Hidden fasteners", "HOA approval needed", "Permit needed", "Property line confirmed"])
+    d.fields([("HOA size / height / material limits", None), ("Permit: who pulls it, fee", None), ("Setback from property line (ft)", None), ("Utilities marked (811) before digging?", None)])
+    d.callout("Check first", "Get HOA approval in writing and confirm setbacks before you sign. Changes after the loan is funded can delay the job and the final payment.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Material and brand", "Price per sq ft (installed)", "Framing and footings", "Railings and stairs", "Permit and inspections", "Old deck removal", "Lighting / extras", "Deposit and when balance is due", "Start date and duration", "Warranty (materials and labour)", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? What deposit is due and when is the balance due?")
+
+    d.section("Amount to finance", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Extras not in the quote (railings, lighting, cover, removal)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Offer", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Builder's plan", "Independent lender 1", "Independent lender 2", "Home equity (larger jobs)"])
+    d.h2("Match the term to the material")
+    d.check(["Wood deck: shorter term, so it is paid off before the next resealing", "Composite deck: longer term only if the interest is still reasonable", "Checked options with a soft-pull pre-qualification first", "Co-applicant with stronger credit (if available)", "Avoided 'no credit check' / 'guaranteed approval' offers"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/deck-financing/ reaches lenders who fund deck and outdoor projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="deck-quote-financing-worksheet", blog="/blog/deck-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Deck Quote and Financing Worksheet", tag="Deck worksheet", kicker="Free worksheet · deck quotes and financing",
+              title_lines=["Deck Quote and", "Financing Worksheet"],
+              subtitle="Size the deck, check permits and HOA rules, compare three builder quotes on the same lines and work out what to finance.",
+              inside=["Deck size and design sheet", "Materials, permit and HOA checklist", "Quote comparison table", "Amount-to-finance calculator", "Wood vs composite term guide", "Lender questions and decision"], body=body_deck),
+    headline="Size the deck, compare three builder quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for a new deck: size it, choose materials, compare builder quotes line by line, check permits and extras, and calculate the amount to finance and the payment.",
+    bullets=["Deck size and design sheet", "Quote comparison on 12 lines", "Permit and extras checklist", "Amount-to-finance and lender questions"],
+))
