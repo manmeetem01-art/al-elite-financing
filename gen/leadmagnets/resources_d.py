@@ -381,3 +381,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for new siding: estimate square footage, choose a material, compare quotes line by line, and decide how to pay.",
     bullets=["Square footage and material sheet", "Quote comparison on 12 lines", "Extras and prep checklist", "Plan, own loan or cash decision guide"],
 ))
+
+def body_kitchen(d):
+    d.section("Set the scope", "Step 1 of 5")
+    d.fields([("Kitchen size (sq ft)", None), ("Layout change? (Y/N)", None), ("Total budget", None), ("Contingency set aside (10-15%)", None)])
+    d.table(["Item", "Current", "Wanted", "Notes"], ["Cabinets", "Countertops", "Backsplash", "Flooring", "Appliances", "Lighting", "Plumbing / gas / electrical changes"])
+    d.callout("Tip", "Set the scope and the headroom before you call. Quotes are for a size and a model, and extras like insulation and windows are priced separately.")
+
+    d.section("Minor, major or complete?", "Step 2 of 5")
+    d.tick_grid(["Cabinets only (refacing)", "New cabinets", "New counters", "New appliances", "Layout change", "Flooring", "Lighting and electrical"])
+    d.fields([("Minor scope quote", None), ("Major scope quote", None), ("Permits needed? (Y/N)", None), ("Age of the current kitchen", None)])
+    d.callout("Check first", "Compare a smaller scope, such as cabinet refacing, against full replacement before you decide how much to borrow.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Cabinets (brand, style)", "Countertops (material)", "Appliances included", "Allowances (fixtures, tile)", "Plumbing / electrical work", "Permits", "Labour and contractor fee", "Payment schedule and deposit", "Start and finish dates", "Warranty", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? What is the minimum amount your plan finances?")
+
+    d.section("Finance, card or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Soft pull?"], ["Company plan / store card", "Independent lender", "Card with promotional rate", "Cash / savings"])
+    d.h2("If you use a 'no interest if paid in full' offer")
+    d.check(["Deferred or waived interest? (circle one in the terms)", "Promotional end date written down", "Monthly amount needed to clear the balance in time", "Automatic payment set up above the minimum", "APR after the promotion known"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Smaller scope", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/remodel-financing/kitchen/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="kitchen-remodel-quote-financing-worksheet", blog="/blog/kitchen-remodeling-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Kitchen Remodel Quote and Financing Worksheet", tag="Kitchen worksheet", kicker="Free worksheet · kitchen quotes and financing",
+              title_lines=["Kitchen Remodel Quote and", "Financing Worksheet"],
+              subtitle="Set the scope and budget, compare three quotes on the same lines and choose between a plan, your own loan or cash.",
+              inside=["Scope and budget sheet", "Minor, major or complete check", "Quote comparison table", "Finance or cash calculator", "Promotional-plan checks", "Lender questions and decision"], body=body_kitchen),
+    headline="Set the scope, compare three kitchen quotes and <em>work out what to finance</em>",
+    pitch="A free fillable worksheet for a kitchen remodel: set the scope and budget, compare quotes line by line, and decide how to pay.",
+    bullets=["Scope and budget sheet", "Quote comparison on 12 lines", "Allowances and change-order checklist", "Plan, own loan or cash decision guide"],
+))
