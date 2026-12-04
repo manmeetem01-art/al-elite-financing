@@ -61,8 +61,10 @@ def city_page_dict(c):
     } | storm_para_extra
     storm_para = storm_para[risk]
     answer = f"Roof financing in {city}, {state} lets homeowners pay for a replacement or repair monthly rather than up front, which matters in a {risk_label.lower()} market where roofs are replaced early and on short notice. AL Elite matches {city} homeowners with lenders who fund roofing and HVAC projects, matches local contractors with business lenders, and sets {city} roofers and HVAC companies up to offer customer financing. We are a matching service, not a lender."
-    _title = f"{city} Home Improvement Financing: Roof, HVAC & More"
-    _meta = f"Home improvement financing in {city}, {state}: roof and HVAC financing, kitchen and bathroom remodel loans, fence, generator and foundation financing, local rules and rebates, and customer financing for {city} contractors."
+    _title = f"Roofing Companies That Finance in {city}, {ab} | AL Elite"
+    if len(_title) > 60:
+        _title = f"Roofing Companies That Finance in {city}, {ab}"
+    _meta = f"{city} roofers that finance: how roofing company plans work, what to ask, plus home improvement loans for HVAC, remodels, fences and more in {state}."
     if city == "Wichita":  # GSC Dec 2026: only city page near page 1 for roofing-finance queries (pos 11, 0 clicks)
         _title = "Roofing Companies That Finance in Wichita, KS | AL Elite"
         _meta = "Wichita roofers that finance: how roofing company plans work, what to ask, plus home improvement loans for HVAC, remodels, fences and more in Kansas."
