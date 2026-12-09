@@ -65,8 +65,9 @@ def hub_page(b, p):
     body = f"""{crumbs_html(b, d, p['crumbs'])}
 <section class="page-hero"><div class="wrap">
 <div class="stack"><p class="eyebrow">{esc(p['eyebrow'])}</p><h1>{p['h1']}</h1><p class="answer-first" id="speakable-summary">{p['answer']}</p>{byline()}</div>
-<div class="cta-box"><h2>{esc(p.get('cta_h','Check your options'))}</h2><p>{p.get('cta_p','Free to compare. Not a loan application.')}</p><ul>{''.join(f'<li>{x}</li>' for x in p.get('cta_points',[]))}</ul><a class="btn btn-light" href="#contact">{esc(p.get('cta_btn','Get matched'))}</a></div>
+<div class="cta-box"><h2>{esc(p.get('cta_h','Check your options'))}</h2><p>{p.get('cta_p','Free to compare. Not a loan application.')}</p><ul>{''.join(f'<li>{x}</li>' for x in p.get('cta_points',[]))}</ul><a class="btn btn-light" href="{p.get('cta_href','#contact')}">{esc(p.get('cta_btn','Get matched'))}</a></div>
 </div></section>
+{p.get('apply_html','')}
 <section><div class="wrap"><div class="sec-head"><p class="eyebrow">{esc(p.get('cards_eyebrow','Pages in this section'))}</p><h2>{esc(p['cards_h2'])}</h2></div><div class="grid-cards">{cards}</div></div></section>
 <section><div class="wrap layout"><article class="prose">{p.get('prose','')}{('<h2 id=faq>Frequently asked questions</h2>' + faq_html(faqs)) if faqs else ''}</article>
 <aside class="side"><div class="box"><h3>Related pages</h3><ul>{''.join(f"<li><a href='{L(rp)}'>{esc(rn)}</a></li>" for rn, rp in p.get('related', []))}</ul></div></aside></div></section>

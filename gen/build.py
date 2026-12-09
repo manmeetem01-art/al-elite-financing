@@ -62,6 +62,8 @@ import polish_pass
 polish_pass.apply(_ALL)
 import ctr_pass
 ctr_pass.apply(_ALL)
+import apply_pass
+apply_pass.apply(_ALL)
 for r in onpage_pass.REPORT: print('onpage:', r)
 import leadmagnets_wire
 leadmagnets_wire.apply(_ALL)
