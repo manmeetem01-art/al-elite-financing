@@ -22,3 +22,24 @@ def apply(P):
     p["cta_href"] = "#apply"
     p["cta_h"] = "Ready to apply?"
     p["cta_p"] = "Apply online in a few minutes. We are a matching service, not a lender."
+
+# Dec 9 2026: internal links to pages with 3 or fewer inbound links (audit).
+LINKS = [
+    ("/blog/hearth-vs-service-finance-vs-greensky/", "Hearth vs Service Finance vs GreenSky", ["/for-contractors/", "/contractor-business-loans/", "/blog/best-contractor-financing-companies/", "/blog/how-to-offer-financing-to-customers/"]),
+    ("/roof-financing/metal-roof-financing/", "Metal roof financing", ["/roof-financing/", "/blog/roofing-companies-that-offer-financing/"]),
+    ("/blog/heat-pump-tax-credit-2026/", "Heat pump tax credit 2026", ["/hvac-financing/", "/tools/hvac-financing-calculator/", "/blog/hvac-companies-that-offer-financing/"]),
+    ("/blog/does-insurance-cover-foundation-repair/", "Does insurance cover foundation repair?", ["/foundation-repair-financing/", "/home-improvement-financing/"]),
+    ("/for-contractors/remodeling/", "Financing for remodeling contractors", ["/for-contractors/", "/contractor-business-loans/"]),
+    ("/blog/used-vs-new-dump-truck-financing/", "Used vs new dump truck financing", ["/contractor-business-loans/equipment-financing/", "/for-contractors/"]),
+    ("/blog/what-to-do-if-pipes-freeze/", "What to do if pipes freeze", ["/plumbing-financing/", "/water-heater-financing/"]),
+    ("/blog/plumbers-that-offer-financing/", "Plumbers that offer financing", ["/plumbing-financing/", "/water-heater-financing/", "/home-improvement-financing/"]),
+]
+
+def apply_links(P):
+    for target, name, sources in LINKS:
+        if target not in P: print("links: missing target", target); continue
+        for s in sources:
+            sp = P.get(s)
+            if not sp or "related" not in sp: continue
+            if any(rp == target for _, rp in sp["related"]) or s == target: continue
+            sp["related"].append((name, target))

@@ -419,3 +419,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a kitchen remodel: set the scope and budget, compare quotes line by line, and decide how to pay.",
     bullets=["Scope and budget sheet", "Quote comparison on 12 lines", "Allowances and change-order checklist", "Plan, own loan or cash decision guide"],
 ))
+
+def body_pool(d):
+    d.section("Set the budget", "Step 1 of 5")
+    d.fields([("Pool type (above-ground, vinyl, fiberglass, concrete)", None), ("Total budget", None), ("Contingency set aside (10-15%)", None), ("Monthly payment I can carry", None)])
+    d.table(["Item", "Included?", "Estimate", "Notes"], ["Pool shell and install", "Decking or patio", "Fence and safety barrier", "Electrical work", "Heater and equipment", "Cover", "Landscaping", "Permits"])
+    d.callout("Tip", "Compare finished pools, not shells. Decking, fence, electrical and equipment are often quoted separately.")
+
+    d.section("Pool type check", "Step 2 of 5")
+    d.tick_grid(["Above-ground", "Vinyl liner", "Fiberglass", "Concrete / gunite", "Saltwater system", "Spa or water feature", "Heater"])
+    d.fields([("Lot access for equipment? (Y/N)", None), ("HOA or permit approval needed? (Y/N)", None), ("Insurance checked? (Y/N)", None), ("Rock or soil risk discussed? (Y/N)", None)])
+    d.callout("Check first", "Ask how change orders, such as rock found during excavation, are priced and approved.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Pool type and size", "Shell and finish", "Decking / patio", "Fence and barrier", "Electrical and equipment", "Permits", "Change-order rules", "Payment schedule and deposit", "Start and finish dates", "Warranty (shell, liner, equipment)", "Cash price vs financed price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Builder's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Running costs to add to the monthly budget")
+    d.check(["Chemicals and cleaning", "Pump and heater electricity", "Insurance change", "Liner or equipment replacement fund", "Opening and closing, if seasonal"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the builder paid, and when does my first payment start?", "Does checking my options use a soft or hard credit inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Smaller pool", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/pool-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="pool-builder-quote-financing-worksheet", blog="/blog/pool-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Pool Builder Quote and Financing Worksheet", tag="Pool worksheet", kicker="Free worksheet · pool quotes and financing",
+              title_lines=["Pool Builder Quote and", "Financing Worksheet"],
+              subtitle="Set the budget, compare three builder quotes on the same lines and choose between a builder plan, your own loan or cash.",
+              inside=["Budget and scope sheet", "Pool type check", "Quote comparison table", "Finance, equity or cash calculator", "Running-cost checklist", "Lender questions and decision"], body=body_pool),
+    headline="Compare three pool quotes and <em>work out how to pay for the build</em>",
+    pitch="A free fillable worksheet for a pool project: set the budget, compare builder quotes line by line, and decide between a builder plan, your own loan or cash.",
+    bullets=["Budget and scope sheet", "Quote comparison on 12 lines", "Hidden-cost checklist", "Builder plan, own loan or cash decision guide"],
+))
