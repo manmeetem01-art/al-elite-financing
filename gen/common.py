@@ -237,6 +237,7 @@ def header(b, d):
 <li><a href="{L('/locations/')}">Locations</a></li>
 <li><a href="{L('/blog/')}">Blog</a></li>
 <li><a href="{L('/about/')}">About</a></li>
+<li><a href="{L('/apply/')}" style="font-weight:700">Apply now</a></li>
 <li><a class="btn btn-primary" href="#contact">Check your options</a></li>
 </ul></nav></div></header>"""
 
@@ -252,7 +253,7 @@ def footer(b, d):
 <div><h4>Contractors</h4><ul>
 <li><a href="{L('/for-contractors/')}">Contractor financing</a></li><li><a href="{L('/contractor-business-loans/')}">Contractor business loans</a></li><li><a href="{L('/contractor-business-loans/equipment-financing/')}">Equipment financing</a></li><li><a href="{L('/contractor-business-loans/invoice-factoring/')}">Invoice factoring</a></li><li><a href="{L('/contractor-business-loans/working-capital/')}">Working capital</a></li><li><a href="{L('/blog/')}">Blog</a></li></ul></div>
 <div><h4>Company</h4><ul>
-<li><a href="{L('/about/')}">About AL Elite</a></li><li><a href="{L('/how-we-make-money/')}">How we make money</a></li><li><a href="{L('/locations/')}">Locations</a></li><li><a href="#contact">Contact</a></li><li><a href="{L('/privacy/')}">Privacy policy</a></li></ul></div>
+<li><a href="{L('/apply/')}">Apply for financing</a></li><li><a href="{L('/about/')}">About AL Elite</a></li><li><a href="{L('/how-we-make-money/')}">How we make money</a></li><li><a href="{L('/locations/')}">Locations</a></li><li><a href="#contact">Contact</a></li><li><a href="{L('/privacy/')}">Privacy policy</a></li></ul></div>
 </div>
 <div class="guides" style="margin:18px 0;padding-top:14px;border-top:1px solid rgba(128,128,128,.25)"><h4>Financing guides by project</h4><ul style="display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:8px 0 0"><li><a href="{L('/blog/roofing-companies-that-offer-financing/')}">Roofing companies that offer financing</a></li><li><a href="{L('/blog/hvac-companies-that-offer-financing/')}">HVAC companies that offer financing</a></li><li><a href="{L('/blog/window-companies-that-offer-financing/')}">Window companies that offer financing</a></li><li><a href="{L('/blog/siding-companies-that-offer-financing/')}">Siding companies that offer financing</a></li><li><a href="{L('/blog/fence-companies-that-offer-financing/')}">Fence companies that offer financing</a></li><li><a href="{L('/blog/deck-companies-that-offer-financing/')}">Deck companies that offer financing</a></li><li><a href="{L('/blog/flooring-companies-that-offer-financing/')}">Flooring companies that offer financing</a></li><li><a href="{L('/blog/garage-door-companies-that-offer-financing/')}">Garage door companies that offer financing</a></li><li><a href="{L('/blog/kitchen-remodeling-companies-that-offer-financing/')}">Kitchen remodeling companies that offer financing</a></li></ul></div>
 <div class="disclosures">
