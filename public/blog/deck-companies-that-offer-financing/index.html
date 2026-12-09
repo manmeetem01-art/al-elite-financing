@@ -354,7 +354,7 @@ nav.primary .dd a{display:block;padding:7px 10px;border-radius:8px;font-size:.92
 nav.primary .dd a:hover{background:var(--surface);color:var(--navy)}
 nav.primary .dd .dd-all{border-top:1px solid var(--line);margin:8px 0 0;padding-top:6px}
 nav.primary .dd .dd-all a{font-weight:600;color:var(--navy)}
-@media (max-width:900px){nav.primary .dd{display:block;position:static;transform:none;box-shadow:none;border:0;padding:0 0 0 14px;margin:0}nav.primary .dd-col{min-width:0}nav.primary .dd a{padding:6px 4px;font-size:.98rem;white-space:normal}nav.primary li.has-dd::after{display:none}}
+@media (max-width:1180px){nav.primary .dd,nav.primary li.has-dd:hover .dd,nav.primary li.has-dd:focus-within .dd{display:none!important}nav.primary li.has-dd::after{display:none}nav.primary.open{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;-webkit-overflow-scrolling:touch}}
 footer .cols{grid-template-columns:1.4fr repeat(4,1fr)}
 @media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
 
