@@ -49,4 +49,14 @@ DNS = legal("/do-not-sell/", "Do not sell or share my information", "Do not sell
     "Residents of certain states have the right to opt out of the sale or sharing of their personal information. This page explains how to exercise that right with AL Elite Financing.",
     "<h2>Sections to include</h2><ul><li>Statement of whether AL Elite sells or shares personal information as defined by applicable law (note: sharing with lenders to fulfil a request is generally a service purpose, but counsel must confirm)</li><li>Opt-out mechanism (form or email) and authorized agent process</li><li>Verification process and response timeline</li><li>Contact details</li></ul>")
 
-TRUST_PAGES = [ABOUT, MONEY, PRIVACY, TERMS, ACCESS, DNS]  # /lender-network/ removed Oct 2026; 301 to /how-we-make-money/ in vercel.json
+
+import apply_pass as _ap
+APPLY = dict(path="/apply/", crumbs=[("Home", "/"), ("Apply", "/apply/")], eyebrow="Apply",
+    h1="Apply for home improvement financing",
+    title="Apply for Home Improvement Financing | AL Elite",
+    meta="Start your home improvement financing application online. AL Elite is a matching service, not a lender; offers and approvals come from the lender.",
+    answer="Complete the short application below to start. AL Elite Financing is a matching service and not a lender, so any offer, rate and approval decision comes from the lender.",
+    prose="<div style=\"margin:8px 0 24px\">" + _ap.EMBED + "</div><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p>",
+    related=[("Home improvement financing", "/home-improvement-financing/"), ("How we make money", "/how-we-make-money/"), ("Financing guides", "/blog/")],
+    form=False, byline=False)
+TRUST_PAGES = [ABOUT, MONEY, PRIVACY, TERMS, ACCESS, DNS, APPLY]  # /lender-network/ removed Oct 2026; 301 to /how-we-make-money/ in vercel.json
