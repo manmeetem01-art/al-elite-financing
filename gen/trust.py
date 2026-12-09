@@ -56,7 +56,15 @@ APPLY = dict(path="/apply/", crumbs=[("Home", "/"), ("Apply", "/apply/")], eyebr
     title="Apply for Home Improvement Financing | AL Elite",
     meta="Start your home improvement financing application online. AL Elite is a matching service, not a lender; offers and approvals come from the lender.",
     answer="Complete the short application below to start. AL Elite Financing is a matching service and not a lender, so any offer, rate and approval decision comes from the lender.",
-    prose="<div style=\"margin:8px 0 24px\">" + _ap.EMBED + "</div><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p>",
+    prose="<div style=\"margin:8px 0 24px\">" + _ap.EMBED + "</div><p><strong>Prefer to talk first?</strong> <a href='/book-a-call/'>Book a call with our team</a> and pick your own time.</p><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p>",
     related=[("Home improvement financing", "/home-improvement-financing/"), ("How we make money", "/how-we-make-money/"), ("Financing guides", "/blog/")],
     form=False, byline=False)
-TRUST_PAGES = [ABOUT, MONEY, PRIVACY, TERMS, ACCESS, DNS, APPLY]  # /lender-network/ removed Oct 2026; 301 to /how-we-make-money/ in vercel.json
+BOOK = dict(path="/book-a-call/", crumbs=[("Home", "/"), ("Book a call", "/book-a-call/")], eyebrow="Book a call",
+    h1="Book a call with our financing team",
+    title="Book a Financing Call | AL Elite Financing",
+    meta="Pick a time that suits you and our team will call you about your financing options. AL Elite is a matching service, not a lender.",
+    answer="Choose a 30-minute slot below and our team will call you to talk through your project and financing options. AL Elite Financing is a matching service, not a lender.",
+    prose="<div class=\"calendly-inline-widget\" data-url=\"https://calendly.com/alelitefinancing/30min?hide_gdpr_banner=1&primary_color=b8893a\" style=\"min-width:300px;height:720px;margin:8px 0 24px\"></div><script src=\"https://assets.calendly.com/assets/external/widget.js\" async></script><p>Times are shown in your local time zone and you will be asked for a phone number so we know where to call. Prefer to start with an application? Use our <a href='/apply/'>financing application</a>, or compare options on the <a href='/home-improvement-financing/'>home improvement financing</a> page.</p>",
+    related=[("Apply for financing", "/apply/"), ("How we make money", "/how-we-make-money/"), ("Financing guides", "/blog/")],
+    form=False, byline=False)
+TRUST_PAGES = [ABOUT, MONEY, PRIVACY, TERMS, ACCESS, DNS, APPLY, BOOK]  # /lender-network/ removed Oct 2026; 301 to /how-we-make-money/ in vercel.json

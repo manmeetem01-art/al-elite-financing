@@ -513,6 +513,7 @@ td.num,th.num{text-align:right}
 <li><a href="/locations/">Locations</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/about/">About</a></li>
+<li><a href="/book-a-call/" style="font-weight:700">Book a call</a></li>
 <li><a href="/apply/" style="font-weight:700">Apply now</a></li>
 <li><a class="btn btn-primary" href="#contact">Check your options</a></li>
 </ul></nav></div></header>
@@ -558,7 +559,7 @@ td.num,th.num{text-align:right}
 <p class="hint" style="font-size:.82rem;color:var(--muted)">Submitting this form does not pull your credit and is not a loan application. You'll choose whether to proceed with any lender.</p>
 <p class="callout" id="formError" hidden tabindex="-1" style="border-left-color:var(--err)"><strong>We couldn't send that.</strong> Please try again in a moment, or call us on <a href="tel:+1-888-968-0079">(888) 968-0079</a>.</p>
 </form>
-<div class="success" id="formSuccess" hidden role="status"><h3>Request received</h3><p>Thanks, <span id="successName">there</span>. One of our team will reply within one business day using the contact method you chose. Nothing has been shared with a lender yet, and your credit has not been checked.</p></div>
+<div class="success" id="formSuccess" hidden role="status"><h3>Request received. One last step, <span id="successName">there</span>.</h3><p>Pick a time below and our team will call you. Booking a slot is the fastest way to be seen: calls are taken in the order they are booked. Nothing has been shared with a lender yet, and your credit has not been checked.</p><div id="calBox" hidden><div id="calEmbed" style="min-width:300px;height:700px;margin-top:12px"></div></div><p style="font-size:.9rem;margin-top:10px">Prefer not to book now? No problem: we will also reply within one business day using the contact method you chose. You can also <a href="https://calendly.com/alelitefinancing/30min" target="_blank" rel="noopener">open the booking page in a new tab</a>.</p></div>
 </div></section>
 </main>
 <section class="usmap" aria-labelledby="usmap-h">
@@ -588,7 +589,7 @@ td.num,th.num{text-align:right}
 <div><h4>Contractors</h4><ul>
 <li><a href="/for-contractors/">Contractor financing</a></li><li><a href="/contractor-business-loans/">Contractor business loans</a></li><li><a href="/contractor-business-loans/equipment-financing/">Equipment financing</a></li><li><a href="/contractor-business-loans/invoice-factoring/">Invoice factoring</a></li><li><a href="/contractor-business-loans/working-capital/">Working capital</a></li><li><a href="/blog/">Blog</a></li></ul></div>
 <div><h4>Company</h4><ul>
-<li><a href="/apply/">Apply for financing</a></li><li><a href="/about/">About AL Elite</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/locations/">Locations</a></li><li><a href="#contact">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
+<li><a href="/book-a-call/">Book a call</a></li><li><a href="/apply/">Apply for financing</a></li><li><a href="/about/">About AL Elite</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/locations/">Locations</a></li><li><a href="#contact">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
 </div>
 <div class="guides" style="margin:18px 0;padding-top:14px;border-top:1px solid rgba(128,128,128,.25)"><h4>Financing guides by project</h4><ul style="display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:8px 0 0"><li><a href="/blog/roofing-companies-that-offer-financing/">Roofing companies that offer financing</a></li><li><a href="/blog/hvac-companies-that-offer-financing/">HVAC companies that offer financing</a></li><li><a href="/blog/window-companies-that-offer-financing/">Window companies that offer financing</a></li><li><a href="/blog/siding-companies-that-offer-financing/">Siding companies that offer financing</a></li><li><a href="/blog/fence-companies-that-offer-financing/">Fence companies that offer financing</a></li><li><a href="/blog/deck-companies-that-offer-financing/">Deck companies that offer financing</a></li><li><a href="/blog/flooring-companies-that-offer-financing/">Flooring companies that offer financing</a></li><li><a href="/blog/garage-door-companies-that-offer-financing/">Garage door companies that offer financing</a></li><li><a href="/blog/kitchen-remodeling-companies-that-offer-financing/">Kitchen remodeling companies that offer financing</a></li><li><a href="/blog/pool-companies-that-offer-financing/">Pool companies that finance</a></li></ul></div>
 <div class="disclosures">
@@ -777,6 +778,11 @@ td.num,th.num{text-align:right}
     function syncRole(){var con=roleCon.checked;projectField.hidden=con;needField.hidden=!con;}
     roleHome.addEventListener('change',syncRole);roleCon.addEventListener('change',syncRole);syncRole();
     function setInvalid(el,bad){var f=el.closest('.field');if(f){f.classList.toggle('invalid',bad);}el.setAttribute('aria-invalid',bad?'true':'false');}
+    function bookCall(nm,em){var box=document.getElementById('calBox');if(!box)return;box.hidden=false;
+      function init(){try{Calendly.initInlineWidget({url:'https://calendly.com/alelitefinancing/30min?hide_gdpr_banner=1&primary_color=b8893a',parentElement:document.getElementById('calEmbed'),prefill:{name:nm,email:em}});}catch(e){}}
+      if(window.Calendly){init();return;}
+      var l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);
+      var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.onload=init;document.head.appendChild(s);}
     function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
     form.addEventListener('submit',function(e){
       e.preventDefault();
@@ -797,7 +803,7 @@ td.num,th.num{text-align:right}
         .then(function(r){return r.json().then(function(j){return {ok:r.ok&&String(j.success)!=='false',j:j};});})
         .then(function(res){
           if(!res.ok)throw new Error(res.j&&res.j.message||'send failed');
-          document.getElementById('successName').textContent=name.value.trim().split(' ')[0]||'there';form.hidden=true;var s=document.getElementById('formSuccess');s.hidden=false;s.setAttribute('tabindex','-1');s.focus();
+          document.getElementById('successName').textContent=name.value.trim().split(' ')[0]||'there';form.hidden=true;var s=document.getElementById('formSuccess');s.hidden=false;s.setAttribute('tabindex','-1');s.focus();bookCall(name.value.trim(),email.value.trim());
         })
         .catch(function(){sb.disabled=false;sb.textContent='Send my request';if(errBox){errBox.hidden=false;errBox.focus();}});
     });
