@@ -457,3 +457,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a pool project: set the budget, compare builder quotes line by line, and decide between a builder plan, your own loan or cash.",
     bullets=["Budget and scope sheet", "Quote comparison on 12 lines", "Hidden-cost checklist", "Builder plan, own loan or cash decision guide"],
 ))
+
+def body_landscaping(d):
+    d.section("Set the budget", "Step 1 of 5")
+    d.fields([("Project (patio, walls, planting, drainage, lighting, other)", None), ("Total budget", None), ("Contingency set aside (10-15%)", None), ("Monthly payment I can carry", None)])
+    d.table(["Item", "Included?", "Estimate", "Notes"], ["Design and layout", "Grading and drainage", "Patio or walkways", "Retaining walls", "Irrigation", "Lighting and electrical", "Planting, sod and mulch", "Permits"])
+    d.callout("Tip", "Compare finished yards, not partial scopes. Grading, irrigation, lighting and permits are often quoted separately.")
+
+    d.section("Phasing planner", "Step 2 of 5")
+    d.tick_grid(["Drainage and grading", "Retaining walls", "Patio or walkways", "Irrigation", "Lighting", "Planting and sod", "Outdoor kitchen or fire pit"])
+    d.fields([("Phase 1 (do first) and cost", None), ("Phase 2 and cost", None), ("Phase 3 and cost", None), ("Does the price change if phased? (Y/N)", None)])
+    d.callout("Check first", "Fix drainage and grading first: everything built later depends on it. Ask how hidden rock or buried utilities are priced.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and licence #", "Scope in one line", "Grading and drainage", "Hardscape (patio, walls)", "Irrigation and lighting", "Plants and sod", "Permits", "Change-order rules", "Payment schedule", "Warranty on plants and hardscape", "Start and finish dates", "Total price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Company's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Costs to add after the build")
+    d.check(["Water bill for new planting and irrigation", "Lawn and bed maintenance", "Seasonal cleanup", "Plant replacement fund", "Lighting and irrigation repairs"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the company paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Smaller first phase", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/landscaping-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="landscaping-quote-financing-worksheet", blog="/blog/landscaping-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Landscaping Quote and Financing Worksheet", tag="Landscaping worksheet", kicker="Free worksheet · landscaping quotes and financing",
+              title_lines=["Landscaping Quote and", "Financing Worksheet"],
+              subtitle="Set the budget, plan the phases, compare three landscaper quotes on the same lines and choose between a company plan, your own loan or cash.",
+              inside=["Budget and scope sheet", "Phasing planner", "Quote comparison table", "Finance, equity or cash calculator", "After-build cost checklist", "Lender questions and decision"], body=body_landscaping),
+    headline="Compare three landscaping quotes and <em>work out how to pay for the project</em>",
+    pitch="A free fillable worksheet for a yard project: set the budget, compare landscaper quotes line by line, and decide between a company plan, your own loan or cash.",
+    bullets=["Budget and scope sheet", "Quote comparison on 12 lines", "Phasing planner", "Company plan, own loan or cash decision guide"],
+))

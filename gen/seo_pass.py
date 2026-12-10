@@ -27,6 +27,9 @@ S = {
     "trane_fin": ("Trane: residential financing", "https://www.trane.com/residential/en/pricing/financing/"),
     "carrier_fin": ("Carrier: HVAC financing", "https://www.carrier.com/us/en/residential/homeowner-resources/financing/"),
     "angi_reface": ("Angi: refacing vs replacing kitchen cabinets, cost guide vs replacing kitchen cabinets", "https://www.angi.com/articles/reface-cabinets-or-replace-them.htm"),
+    "ha_landscape": ("HomeAdvisor: cost to install landscaping", "https://homeadvisor.com/cost/landscape/install-landscaping"),
+    "angi_hardscape": ("Angi: hardscaping cost", "https://angi.com/articles/what-rule-thumb-labor-cost-vs-material-cost-hardscape-projects.htm"),
+    "angi_retaining": ("Angi: retaining wall cost", "https://angi.com/articles/how-much-does-it-cost-build-retaining-wall.htm"),
     "angi_pool": ("Angi: cost to build a pool", "https://angi.com/articles/cost-to-build-a-pool.htm"),
     "angi_kitchen": ("Angi: kitchen remodel cost", "https://angi.com/articles/kitchen-ditches-dated-style-remodel.htm"),
     "angi_siding": ("Angi: siding replacement cost", "https://www.angi.com/articles/how-much-does-siding-cost-replace.htm"),
@@ -72,6 +75,7 @@ PAGE_SOURCES = {
     "/blog/ice-dams-removal-cost-insurance-prevention/": ["irs_obbb", "doe_wap", "ftc_contractor"],
     "/blog/kitchen-remodeling-companies-that-offer-financing/": ["angi_kitchen", "ftc_contractor"],
     "/blog/pool-companies-that-offer-financing/": ["angi_pool", "ftc_contractor"],
+    "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
     "/blog/siding-companies-that-offer-financing/": ["angi_siding", "ftc_contractor"],
     "/blog/garage-door-companies-that-offer-financing/": ["angi_garage", "ftc_contractor"],
     "/blog/deck-companies-that-offer-financing/": ["angi_deck", "ftc_contractor"],
@@ -258,6 +262,9 @@ def apply(pages_by_path):
     PL = ("Pool companies that offer financing", "/blog/pool-companies-that-offer-financing/")
     for _pp in ("/pool-financing/", "/tools/pool-loan-calculator/", "/landscaping-financing/", "/home-improvement-financing/", "/blog/deck-companies-that-offer-financing/", "/blog/fence-companies-that-offer-financing/"):
         add_related(_pp, PL)
+    LS = ("Landscaping companies that offer financing", "/blog/landscaping-companies-that-offer-financing/")
+    for _lp in ("/landscaping-financing/", "/deck-financing/", "/fence-financing/", "/pool-financing/", "/home-improvement-financing/", "/blog/pool-companies-that-offer-financing/", "/blog/deck-companies-that-offer-financing/"):
+        add_related(_lp, LS)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
