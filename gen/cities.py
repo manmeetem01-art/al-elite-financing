@@ -2,6 +2,7 @@
 Anything that needs local verification (cost ranges, licensing, rebates) is a clearly marked verify block, never invented."""
 from common import *
 from expand_cities import local_section
+from local_rules import RULES
 from local_content import CITY, STATE as STATE_HUB, STATE_SLUG
 from expand_cities import STATE as STATE_RULES
 
@@ -94,6 +95,8 @@ def city_page(b, c):
         (f"Does AL Elite have an office in {city}?", f"AL Elite matches {city} homeowners and contractors with lenders online and by phone."),
         (f"I'm a roofer in {city}. Can I offer financing to customers?", f"Yes. Licensed, insured {city} roofers and HVAC contractors can join AL Elite's partner program to offer customer financing and be listed on this page. See <a href='/for-contractors/roofing/'>financing for roofing companies</a>."),
     ]
+    if city in RULES:
+        faqs.insert(1, RULES[city]['faq'])
     body = f"""{crumbs_html(b, d, p['crumbs'])}
 <section class="page-hero"><div class="wrap">
 <div class="stack"><p class="eyebrow">{esc(p['eyebrow'])}</p><h1>{p['h1']}</h1><p class="answer-first" id="speakable-summary">{p['answer']}</p>{byline()}</div>
@@ -113,6 +116,7 @@ def city_page(b, c):
 <h2 id="why-roofs-here">Why roofs in {esc(city)} get replaced early</h2>{p['storm_para']}<p>{esc(p['angle'])} {esc(p['demand'])}</p>
 <h2 id="costs">Financing a roof, HVAC or home project in {esc(state)}: local costs and rules</h2>
 {local_section(state, city)}
+{('<h2 id="local-rules">' + RULES[city]['h2'] + '</h2>' + RULES[city]['html']) if city in RULES else ''}
 <h2 id="how-it-works">How home improvement financing works in {esc(city)}</h2>
 <ol><li><strong>Get itemized quotes</strong> from licensed {esc(city)} roofers. If there's a claim, get the adjuster's estimate too, so you know the gap.</li>
 <li><strong>Tell us about the roof.</strong> Amount, timeline, whether insurance is involved, your state. No credit pull.</li>

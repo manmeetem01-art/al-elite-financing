@@ -130,6 +130,14 @@ def sources_block(path):
     if not keys:
         return ""
     items = "".join(f"<li>{a(k)}</li>" for k in keys)
+    try:
+        from local_rules import SOURCE_LINKS
+        from cities import CITIES
+        for c in CITIES:
+            if c[3] == path and c[0] in SOURCE_LINKS:
+                items += "".join(f"<li><a href='{u}' rel='nofollow noopener'>{t}</a></li>" for t, u in SOURCE_LINKS[c[0]])
+    except ImportError:
+        pass
     return ("<section class='sources' aria-labelledby='sources-h'><h2 id='sources-h'>Sources and further reading</h2>"
             "<p>Primary sources we rely on for this page. Program rules change, so check the source before you rely on a figure.</p>"
             f"<ul>{items}</ul></section>")
