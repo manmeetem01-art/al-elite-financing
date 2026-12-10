@@ -495,3 +495,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a yard project: set the budget, compare landscaper quotes line by line, and decide between a company plan, your own loan or cash.",
     bullets=["Budget and scope sheet", "Quote comparison on 12 lines", "Phasing planner", "Company plan, own loan or cash decision guide"],
 ))
+
+def body_hottub(d):
+    d.section("Set the budget", "Step 1 of 5")
+    d.fields([("Hot tub type (portable, in-ground, swim spa)", None), ("Total budget", None), ("Contingency set aside (10-15%)", None), ("Monthly payment I can carry", None)])
+    d.table(["Item", "Included?", "Estimate", "Notes"], ["Hot tub", "Delivery", "Electrical wiring or subpanel", "Concrete pad or reinforced deck", "Cover and lifter", "Steps and privacy screen", "Permits", "Warranty or service plan"])
+    d.callout("Tip", "Compare finished installations, not tub prices. Wiring, pad, cover and steps are often quoted separately.")
+
+    d.section("Site and electrical check", "Step 2 of 5")
+    d.tick_grid(["Level site chosen", "Pad or deck rated for weight", "Electrician quote", "Permit needed", "HOA approval", "Insurance checked", "Cover lock or fence"])
+    d.fields([("Electrical requirement (volts / amps)", None), ("Distance from panel", None), ("Subpanel needed? (Y/N)", None), ("Delivery access checked? (Y/N)", None)])
+    d.callout("Check first", "Ask who does the wiring, whether it is permitted and inspected, and whether the quote includes it.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Dealer and contact", "Model and seating", "Tub price", "Delivery and set-up", "Wiring", "Pad or deck", "Cover and steps", "Warranty (shell, equipment)", "Service and support", "Payment schedule", "Delivery date", "Total price"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Dealer's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Running costs to add to the monthly budget")
+    d.check(["Electricity", "Chemicals and water testing", "Filters and cover care", "Water changes", "Repairs fund", "Insurance change"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the dealer paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Smaller tub", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/pool-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="hot-tub-quote-financing-worksheet", blog="/blog/hot-tub-financing-how-it-works/", pages=6,
+    spec=dict(title="Hot Tub Quote and Financing Worksheet", tag="Hot tub worksheet", kicker="Free worksheet · hot tub quotes and financing",
+              title_lines=["Hot Tub Quote and", "Financing Worksheet"],
+              subtitle="Set the budget, check the site and wiring, compare three dealer quotes on the same lines and choose between a dealer plan, your own loan or cash.",
+              inside=["Budget and scope sheet", "Site and electrical check", "Quote comparison table", "Finance, equity or cash calculator", "Running-cost checklist", "Lender questions and decision"], body=body_hottub),
+    headline="Compare three hot tub quotes and <em>work out how to pay for the purchase</em>",
+    pitch="A free fillable worksheet for a hot tub purchase: set the budget, compare dealer quotes line by line, and decide between a dealer plan, your own loan or cash.",
+    bullets=["Budget and site-prep sheet", "Quote comparison on 12 lines", "Running-cost planner", "Dealer plan, own loan or cash decision guide"],
+))
