@@ -51,12 +51,13 @@ DNS = legal("/do-not-sell/", "Do not sell or share my information", "Do not sell
 
 
 import apply_pass as _ap
+from lendflow_form import FORM as _LF
 APPLY = dict(path="/apply/", crumbs=[("Home", "/"), ("Apply", "/apply/")], eyebrow="Apply",
     h1="Apply for home improvement financing",
     title="Apply for Home Improvement Financing | AL Elite",
     meta="Start your home improvement financing application online. AL Elite is a matching service, not a lender; offers and approvals come from the lender.",
     answer="Complete the short application below to start. AL Elite Financing is a matching service and not a lender, so any offer, rate and approval decision comes from the lender.",
-    prose="<div style=\"margin:8px 0 24px\">" + _ap.EMBED + "</div><p><strong>Prefer to talk first?</strong> <a href='/book-a-call/'>Book a call with our team</a> and pick your own time.</p><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p>",
+    prose="<div style=\"margin:8px 0 24px\">" + _ap.EMBED + "</div><p><strong>Prefer to talk first?</strong> <a href='/book-a-call/'>Book a call with our team</a> and pick your own time.</p>" + _LF + "<p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p>",
     related=[("Home improvement financing", "/home-improvement-financing/"), ("How we make money", "/how-we-make-money/"), ("Financing guides", "/blog/")],
     form=False, byline=False)
 BOOK = dict(path="/book-a-call/", crumbs=[("Home", "/"), ("Book a call", "/book-a-call/")], eyebrow="Book a call",

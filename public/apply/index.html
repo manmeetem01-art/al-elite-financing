@@ -521,7 +521,44 @@ td.num,th.num{text-align:right}
 <nav class='crumbs' aria-label='Breadcrumb'><div class='wrap'><ol><li><a href='/'>Home</a></li><li aria-current='page'>Apply</li></ol></div></nav>
 <section class="page-hero"><div class="wrap" style="grid-template-columns:1fr"><div class="stack article-head"><p class="eyebrow">Apply</p><h1>Apply for home improvement financing</h1><p class="answer-first" id="speakable-summary">Complete the short application below to start. AL Elite Financing is a matching service and not a lender, so any offer, rate and approval decision comes from the lender.</p></div></div></section>
 <section><div class="wrap layout"><article class="prose"><div style="margin:8px 0 24px"><div id="container" style="max-width: 550px; min-width: 300px; height: 500px;"></div>
-<script src="https://iw.lendflow.com/js/lendflow-loader.js?env=a2c0b197bb4e41b78f7791c1a9fad7dd&viewProduct=1&brandId=2401&workflowTemplateId=99d41662-5483-4108-9d20-15424e3c01a3&emailTemplateId=801&consentTemplateId=01J7KJRV8Y9BBJWDGAAGYP4849&destination[mode]=bp&destination[url]=https://borrower.lendflow.com/?token=borrower-platform-f2d6fcc6bcd34099a4ee023ba3550bb2&branding=2401&destination[script_url]=https://borrower.lendflow.com/lfbp.js?token=borrower-platform-f2d6fcc6bcd34099a4ee023ba3550bb2&branding=2401&targetId=container" defer></script></div><p><strong>Prefer to talk first?</strong> <a href='/book-a-call/'>Book a call with our team</a> and pick your own time.</p><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p><section class='sources' aria-labelledby='sources-h'><h2 id='sources-h'>Sources and further reading</h2><p>Primary sources we rely on for this page. Program rules change, so check the source before you rely on a figure.</p><ul><li><a href="https://consumer.ftc.gov/articles/hiring-contractor" rel="noopener" target="_blank">FTC: hiring a contractor</a></li><li><a href="https://www.annualcreditreport.com/" rel="noopener" target="_blank">AnnualCreditReport.com: free credit reports (official site)</a></li></ul></section></article>
+<script src="https://iw.lendflow.com/js/lendflow-loader.js?env=a2c0b197bb4e41b78f7791c1a9fad7dd&viewProduct=1&brandId=2401&workflowTemplateId=99d41662-5483-4108-9d20-15424e3c01a3&emailTemplateId=801&consentTemplateId=01J7KJRV8Y9BBJWDGAAGYP4849&destination[mode]=bp&destination[url]=https://borrower.lendflow.com/?token=borrower-platform-f2d6fcc6bcd34099a4ee023ba3550bb2&branding=2401&destination[script_url]=https://borrower.lendflow.com/lfbp.js?token=borrower-platform-f2d6fcc6bcd34099a4ee023ba3550bb2&branding=2401&targetId=container" defer></script></div><p><strong>Prefer to talk first?</strong> <a href='/book-a-call/'>Book a call with our team</a> and pick your own time.</p><h2 id="business-application">Business funding application</h2>
+<p>Applying for your contracting business? Complete this form and upload your documents. Our team and the lender review it together. AL Elite Financing is a matching service and not a lender.</p>
+<form id="lf-form" class="form" novalidate style="max-width:640px;display:grid;gap:12px">
+<label>Business legal name<input name="business_legal_name" required autocomplete="organization"></label>
+<label>Business EIN<input name="business_ein" inputmode="numeric" placeholder="12-3456789" required></label>
+<label>First name<input name="personal_first_name" required autocomplete="given-name"></label>
+<label>Last name<input name="personal_last_name" required autocomplete="family-name"></label>
+<label>Email<input type="email" name="personal_email" required autocomplete="email"></label>
+<label>Mobile phone<input type="tel" name="personal_phone" required autocomplete="tel"></label>
+<label>Funding amount requested (USD)<input name="funding_amount_requested" inputmode="numeric" required></label>
+<label>Documents (PDF, PNG or JPG, up to 3 MB each, max 3)<input type="file" id="lf-files" accept=".pdf,.png,.jpg,.jpeg" multiple></label>
+<button class="btn" type="submit" id="lf-btn">Submit application</button>
+<p id="lf-msg" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function(){
+var f=document.getElementById('lf-form'); if(!f) return;
+var msg=document.getElementById('lf-msg'), btn=document.getElementById('lf-btn');
+function b64(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=no;r.readAsDataURL(file)})}
+f.addEventListener('submit',async function(e){
+ e.preventDefault(); msg.textContent='';
+ var fields={}; new FormData(f).forEach(function(v,k){if(typeof v==='string')fields[k]=v});
+ for(var k of ['business_legal_name','business_ein','personal_first_name','personal_last_name','personal_email','personal_phone','funding_amount_requested']){ if(!fields[k]){msg.textContent='Please complete all fields.';return;} }
+ var picked=[].slice.call(document.getElementById('lf-files').files);
+ if(picked.length>3){msg.textContent='Please attach up to 3 files.';return;}
+ for(var p of picked){ if(p.size>3*1024*1024){msg.textContent=p.name+' is over 3 MB.';return;} }
+ btn.disabled=true; msg.textContent='Submitting...';
+ try{
+  var files=[]; for(var p of picked){files.push({name:p.name,type:p.type,data:await b64(p)})}
+  var r=await fetch('/api/lendflow-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,files:files})});
+  var j=await r.json().catch(function(){return {}});
+  if(r.ok&&j.ok){ f.reset(); msg.textContent=j.upload_error?'Application received. Your documents did not upload, so our team will contact you for them.':'Application received. Our team will be in touch shortly.'; }
+  else msg.textContent='We could not submit your application. Please try again or book a call with our team.';
+ }catch(err){ msg.textContent='We could not submit your application. Please try again or book a call with our team.'; }
+ btn.disabled=false;
+});
+})();
+</script><p>Not ready to apply? Compare options first on our <a href='/home-improvement-financing/'>home improvement financing</a> page, or read <a href='/how-we-make-money/'>how AL Elite makes money</a>.</p><section class='sources' aria-labelledby='sources-h'><h2 id='sources-h'>Sources and further reading</h2><p>Primary sources we rely on for this page. Program rules change, so check the source before you rely on a figure.</p><ul><li><a href="https://consumer.ftc.gov/articles/hiring-contractor" rel="noopener" target="_blank">FTC: hiring a contractor</a></li><li><a href="https://www.annualcreditreport.com/" rel="noopener" target="_blank">AnnualCreditReport.com: free credit reports (official site)</a></li></ul></section></article>
 <aside class="side"><div class="box"><h3>Related pages</h3><ul><li><a href='/home-improvement-financing/'>Home improvement financing</a></li><li><a href='/how-we-make-money/'>How we make money</a></li><li><a href='/blog/'>Financing guides</a></li></ul></div></aside></div></section>
 
 </main>
