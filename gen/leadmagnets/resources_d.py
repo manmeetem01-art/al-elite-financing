@@ -533,3 +533,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a hot tub purchase: set the budget, compare dealer quotes line by line, and decide between a dealer plan, your own loan or cash.",
     bullets=["Budget and site-prep sheet", "Quote comparison on 12 lines", "Running-cost planner", "Dealer plan, own loan or cash decision guide"],
 ))
+
+
+def body_basement(d):
+    d.section("Describe the problem", "Step 1 of 5")
+    d.fields([("Where does water show up? (floor, wall, corner)", None), ("When? (heavy rain, spring melt, always)", None), ("Basement size (sq ft) and finished? (Y/N)", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Gutters and downspouts checked", "Grading slopes away", "Sump pump present", "Battery backup present", "Cracks in walls or floor", "Musty smell or mold", "Insurance checked", "Photos taken"])
+    d.callout("Tip", "Ask each contractor to explain where the water comes from before they name a method or a price.")
+
+    d.section("Scope of work", "Step 2 of 5")
+    d.table(["Item", "Included?", "Estimate", "Notes"], ["Inspection report", "Interior drain system", "Exterior excavation and membrane", "Sump pump", "Battery backup", "Vapor barrier", "Crack repair", "Gutter and grading fixes", "Permits", "Clean-up"])
+    d.callout("Check first", "If walls are cracked or moving, get a structural opinion before choosing a waterproofing method.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Contractor and contact", "Method proposed", "Total price", "Sump pump and backup", "Drain or membrane detail", "Warranty length", "Warranty transferable? (Y/N)", "Licensed and insured? (Y/N)", "Deposit required", "Payment schedule", "Start date", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings you will put in", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Contractor's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Costs to add after the job")
+    d.check(["Sump pump test each season", "Battery replacement", "Dehumidifier running costs", "Water backup insurance endorsement", "Annual contractor check, if warranty requires it"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the work", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/foundation-repair-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="basement-waterproofing-quote-financing-worksheet", blog="/blog/basement-waterproofing-financing/", pages=6,
+    spec=dict(title="Basement Waterproofing Quote and Financing Worksheet", tag="Waterproofing worksheet", kicker="Free worksheet · basement waterproofing quotes and financing",
+              title_lines=["Basement Waterproofing Quote", "and Financing Worksheet"],
+              subtitle="Describe the problem, set the scope, compare three contractor quotes on the same lines and choose between a contractor plan, your own loan, home equity or cash.",
+              inside=["Problem and scope sheet", "Quote comparison table", "Warranty and sump-pump checks", "Finance, equity or cash calculator", "After-the-job cost checklist", "Lender questions and decision"], body=body_basement),
+    headline="Compare three waterproofing quotes and <em>work out how to pay for the job</em>",
+    pitch="A free fillable worksheet for a wet basement: record the problem, compare contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
+    bullets=["Problem and scope sheet", "Quote comparison on 12 lines", "Warranty and sump-pump checklist", "Contractor plan, own loan or equity decision guide"],
+))

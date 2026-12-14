@@ -34,6 +34,10 @@ S = {
     "angi_hottub_run": ("Angi: cost to run a hot tub", "https://www.angi.com/articles/cost-to-run-a-hot-tub.htm"),
     "angi_swimspa": ("Angi: swim spa cost", "https://www.angi.com/articles/swim-spa-cost.htm"),
     "angi_inground_tub": ("Angi: in-ground hot tub cost", "https://www.angi.com/articles/in-ground-hot-tub-cost.htm"),
+    "angi_basement": ("Angi: basement waterproofing cost", "https://www.angi.com/articles/how-much-does-basement-waterproofing-cost.htm"),
+    "fema_basement": ("FEMA: what flood insurance covers in a basement", "https://www.fema.gov/fact-sheet/what-does-flood-insurance-cover-basement"),
+    "wa_oic_flood": ("Washington OIC: flood insurance", "https://www.insurance.wa.gov/insurance-resources/natural-disasters/disaster-preparedness/flood-insurance"),
+    "mass_flood": ("Mass.gov: is my flood damage covered?", "https://www.mass.gov/info-details/is-my-flood-damage-covered"),
     "ha_hottub": ("HomeAdvisor: cost to install a hot tub", "https://homeadvisor.com/cost/additions-and-remodels/install-a-hot-tub"),
     "angi_pool": ("Angi: cost to build a pool", "https://angi.com/articles/cost-to-build-a-pool.htm"),
     "angi_kitchen": ("Angi: kitchen remodel cost", "https://angi.com/articles/kitchen-ditches-dated-style-remodel.htm"),
@@ -80,6 +84,7 @@ PAGE_SOURCES = {
     "/blog/ice-dams-removal-cost-insurance-prevention/": ["irs_obbb", "doe_wap", "ftc_contractor"],
     "/blog/kitchen-remodeling-companies-that-offer-financing/": ["angi_kitchen", "ftc_contractor"],
     "/blog/pool-companies-that-offer-financing/": ["angi_pool", "ftc_contractor"],
+    "/blog/basement-waterproofing-financing/": ["angi_basement", "fema_basement", "wa_oic_flood", "mass_flood", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
     "/blog/siding-companies-that-offer-financing/": ["angi_siding", "ftc_contractor"],
@@ -282,6 +287,9 @@ def apply(pages_by_path):
     HT = ("Hot tub financing", "/blog/hot-tub-financing-how-it-works/")
     for _hp in ("/pool-financing/", "/landscaping-financing/", "/deck-financing/", "/home-improvement-financing/", "/blog/pool-companies-that-offer-financing/", "/blog/landscaping-companies-that-offer-financing/", "/tools/pool-loan-calculator/"):
         add_related(_hp, HT)
+    BW = ("Basement waterproofing financing", "/blog/basement-waterproofing-financing/")
+    for _bp in ("/foundation-repair-financing/", "/plumbing-financing/", "/home-improvement-financing/", "/blog/does-insurance-cover-foundation-repair/", "/blog/plumbers-that-offer-financing/", "/blog/what-to-do-if-pipes-freeze/"):
+        add_related(_bp, BW)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
