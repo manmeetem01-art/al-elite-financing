@@ -571,3 +571,41 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a wet basement: record the problem, compare contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
     bullets=["Problem and scope sheet", "Quote comparison on 12 lines", "Warranty and sump-pump checklist", "Contractor plan, own loan or equity decision guide"],
 ))
+
+
+def body_insulation(d):
+    d.section("Describe the problem", "Step 1 of 5")
+    d.fields([("Rooms that are too hot or too cold", None), ("Heating and cooling bill per month", None), ("Home size (sq ft) and age", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Attic checked", "Walls checked", "Crawl space or basement checked", "Air leaks found", "Ice dams in winter", "Drafty doors or windows", "Old insulation damaged or wet", "Photos taken"])
+    d.callout("Tip", "Ask each contractor to price the attic, walls and crawl space separately so you can phase the work.")
+
+    d.section("Scope of work", "Step 2 of 5")
+    d.table(["Area", "Material and R-value", "Estimate", "Notes"], ["Attic floor", "Attic air sealing", "Walls", "Crawl space or basement", "Ducts", "Rim joist", "Removal of old insulation", "Ventilation fixes"])
+    d.callout("Check first", "Seal air leaks before adding insulation so you get the full R-value you pay for.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Contractor and contact", "Insulation type", "R-value reached", "Air sealing included? (Y/N)", "Total price", "Removal of old material", "Warranty (materials, work)", "Licensed and insured? (Y/N)", "Rebates identified", "Deposit required", "Start date", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings and rebates applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Contractor's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Savings check")
+    d.check(["Estimated monthly energy saving", "Utility rebate checked", "State or local rebate checked", "Payment compared with saving", "Phased option priced"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the work", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="insulation-quote-financing-worksheet", blog="/blog/insulation-financing/", pages=6,
+    spec=dict(title="Insulation Quote and Financing Worksheet", tag="Insulation worksheet", kicker="Free worksheet · insulation quotes and financing",
+              title_lines=["Insulation Quote and", "Financing Worksheet"],
+              subtitle="Describe the problem areas, set the scope, compare three contractor quotes on the same lines and choose between a contractor plan, your own loan, home equity or cash.",
+              inside=["Problem areas and scope sheet", "Quote comparison table", "Savings and rebate checks", "Finance, equity or cash calculator", "Phasing option", "Lender questions and decision"], body=body_insulation),
+    headline="Compare three insulation quotes and <em>work out how to pay for the upgrade</em>",
+    pitch="A free fillable worksheet for an insulation project: record the problem areas, compare contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
+    bullets=["Problem areas and scope sheet", "Quote comparison on 12 lines", "Rebate and savings checklist", "Contractor plan, own loan or equity decision guide"],
+))
