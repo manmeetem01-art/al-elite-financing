@@ -55,6 +55,19 @@ S = {
     "sf_assessor": ("San Francisco Assessor: new construction and remodel", "https://sf.gov/information--learn-about-new-construction-remodel-and-repair"),
     "ris_add_tax": ("RISMedia: how an addition affects property taxes", "https://www.rismedia.com/?p=185803"),
     "chase_reno": ("Chase: how to finance a renovation", "https://www.chase.com/personal/mortgage/education/financing-a-home/how-to-finance-house-renovation"),
+    "angi_drive": ("Angi: concrete driveway cost", "https://angi.com/articles/how-much-does-concrete-driveway-cost.htm"),
+    "thumbtack_drive": ("Thumbtack: concrete driveway cost", "https://www.thumbtack.com/p/concrete-driveway-cost"),
+    "homeguide_drive": ("HomeGuide: concrete driveway cost", "https://homeguide.com/costs/concrete-driveway-cost"),
+    "nerdwallet_drive": ("NerdWallet: asphalt vs concrete driveway cost", "https://www.nerdwallet.com/article/mortgages/asphalt-vs-concrete-driveway"),
+    "angi_drive_thick": ("Angi: concrete driveway thickness", "https://www.angi.com/articles/thickness-of-concrete-driveway.htm"),
+    "pca_drive": ("Portland Cement Association: concrete driveways", "https://cement.org/cement-concrete/paving/buildings-structures/concrete-homes/products/driveways"),
+    "cn_drive": ("Concrete Network: driveway construction essentials", "https://www.concretenetwork.com/concrete/concrete_driveways/basics.html"),
+    "nola_drive": ("City of New Orleans: driveway or curb cut permit", "https://nola.gov/driveway-curb-cut-permit/"),
+    "bloomington_drive": ("City of Bloomington MN: driveway permitting", "https://bloomingtonmn.gov/eng/driveway-permitting"),
+    "ofallon_drive": ("City of O'Fallon MO: driveway permits", "https://ofallon.mo.us/driveway-permits"),
+    "gr_drive": ("City of Grand Rapids: apply for a driveway permit", "https://www.grandrapidsmi.gov/Services/Apply-for-a-Driveway-Permit"),
+    "bv_apron": ("Bob Vila: driveway apron", "https://www.bobvila.com/articles/driveway-apron/"),
+    "atb_joints": ("Ask the Builder: control joints", "https://www.askthebuilder.com/install-concrete-with-control-joints/"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -109,6 +122,7 @@ PAGE_SOURCES = {
     "/blog/basement-waterproofing-financing/": ["angi_basement", "fema_basement", "wa_oic_flood", "mass_flood", "ftc_contractor"],
     "/blog/tree-removal-financing/": ["angi_tree", "thumbtack_tree", "lawnlove_tree", "md_tree", "ia_tree", "geico_tree", "uga_tree", "vt_arborist", "ftc_contractor"],
     "/blog/home-addition-financing/": ["angi_add", "angi_add_room", "bankrate_add", "fixr_add", "angi_add_permit", "evans_add", "sf_assessor", "ris_add_tax", "chase_reno", "ftc_contractor"],
+    "/blog/concrete-driveway-financing/": ["angi_drive", "thumbtack_drive", "homeguide_drive", "nerdwallet_drive", "angi_drive_thick", "pca_drive", "cn_drive", "nola_drive", "bloomington_drive", "ofallon_drive", "gr_drive", "bv_apron", "atb_joints", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -324,6 +338,9 @@ def apply(pages_by_path):
     HA = ("Home addition financing", "/blog/home-addition-financing/")
     for _ap in ("/home-improvement-financing/", "/remodel-financing/", "/blog/how-much-does-a-kitchen-remodel-cost/", "/blog/how-much-does-a-bathroom-remodel-cost/", "/blog/heloc-vs-roof-loan/", "/blog/insulation-financing/", "/blog/flooring-companies-that-offer-financing/"):
         add_related(_ap, HA)
+    CD = ("Concrete driveway financing", "/blog/concrete-driveway-financing/")
+    for _cp in ("/landscaping-financing/", "/deck-financing/", "/fence-financing/", "/garage-door-financing/", "/home-improvement-financing/", "/blog/landscaping-companies-that-offer-financing/", "/blog/deck-companies-that-offer-financing/", "/blog/garage-door-companies-that-offer-financing/"):
+        add_related(_cp, CD)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)

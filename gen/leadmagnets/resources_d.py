@@ -683,3 +683,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a home addition: set the scope and budget, track permits and quotes, and compare a home equity loan, cash-out refinance, personal loan and contractor plan before you commit.",
     bullets=["Scope and budget sheet", "Permit and property tax checklist", "Quote comparison on 12 lines", "Equity, refinance or personal loan decision guide"],
 ))
+
+def body_driveway(d):
+    d.section("Measure and describe the job", "Step 1 of 5")
+    d.fields([("Length x width (sq ft)", None), ("Remove old driveway? (Y/N)", None), ("Finish wanted (plain, aggregate, stamped)", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Photos of current driveway", "Drainage problems noted", "Slope and grading checked", "Utilities or trees nearby", "Heavy vehicles use it", "Apron or curb cut involved", "HOA rules checked", "Contingency set aside"])
+    d.callout("Tip", "Ask each contractor to price thickness, reinforcement, base and removal as separate lines.")
+
+    d.section("Permits and the apron", "Step 2 of 5")
+    d.table(["Item", "Answer", "Notes"], ["City permit needed for apron or curb cut?", "Permit cost", "Who pulls the permit?", "City-licensed contractor required?", "Inspection required before pour?", "Width and setback limits", "Existing apron meets code?", "Permit approved on (date)"])
+    d.callout("Note", "Rules vary by city. Confirm with your city or county before you sign.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Contractor and contact", "Thickness and reinforcement", "Base preparation", "Removal and haul-away", "Finish and sealing", "Control joint layout", "Total price", "Permit included? (Y/N)", "Licensed and insured? (Y/N)", "Start date and cure time", "Warranty", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Contractor's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Phasing check")
+    d.check(["Under $5,000? Cash considered", "Apron and main slab priced separately", "Payment compared with budget", "Sealing and upkeep cost counted"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the work", "Pay cash"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="driveway-quote-financing-worksheet", blog="/blog/concrete-driveway-financing/", pages=6,
+    spec=dict(title="Driveway Quote and Financing Worksheet", tag="Driveway worksheet", kicker="Free worksheet · driveway quotes and financing",
+              title_lines=["Driveway Quote and", "Financing Worksheet"],
+              subtitle="Measure the job, check permits for the apron, compare three contractor quotes on the same lines and choose between a contractor plan, your own loan, home equity or cash.",
+              inside=["Measurements and scope sheet", "Permit and apron checklist", "Quote comparison table", "Finance, equity or cash calculator", "Phasing option", "Lender questions and decision"], body=body_driveway),
+    headline="Compare driveway quotes and <em>decide how to pay for the pour</em>",
+    pitch="A free fillable worksheet for a driveway project: measure the job, check permits, compare three contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
+    bullets=["Measurements and scope sheet", "Permit and apron checklist", "Quote comparison on 12 lines", "Contractor plan, own loan or equity decision guide"],
+))
