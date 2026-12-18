@@ -46,6 +46,15 @@ S = {
     "geico_tree": ("GEICO: does homeowners insurance cover tree removal?", "https://www.geico.com/information/aboutinsurance/homeowners/does-homeowners-insurance-cover-tree-removal/"),
     "uga_tree": ("UGA Cooperative Extension: hiring a tree care service", "https://fieldreport.caes.uga.edu/publications/C1098/hiring-a-tree-care-service/"),
     "vt_arborist": ("Virginia Tech Extension: hiring an arborist", "https://pubs.ext.vt.edu/ANR/ANR-131/ANR-131.html"),
+    "angi_add": ("Angi: home addition cost", "https://www.angi.com/articles/how-much-do-home-additions-cost.htm"),
+    "angi_add_room": ("Angi: room addition cost breakdown", "https://angi.com/articles/how-much-does-it-cost-add-room.htm"),
+    "bankrate_add": ("Bankrate: home addition cost and financing", "https://www.bankrate.com/loans/home-improvement/home-addition-cost"),
+    "fixr_add": ("Fixr: home addition cost", "https://www.fixr.com/costs/frame-addition"),
+    "angi_add_permit": ("Angi: permits needed for a home addition", "https://angi.com/articles/what-permits-do-i-need-home-additions.htm"),
+    "evans_add": ("City of Evans, CO: additions building guide", "https://evanscolorado.gov/media/bsvnuh5k/additions_building_guide.pdf"),
+    "sf_assessor": ("San Francisco Assessor: new construction and remodel", "https://sf.gov/information--learn-about-new-construction-remodel-and-repair"),
+    "ris_add_tax": ("RISMedia: how an addition affects property taxes", "https://www.rismedia.com/?p=185803"),
+    "chase_reno": ("Chase: how to finance a renovation", "https://www.chase.com/personal/mortgage/education/financing-a-home/how-to-finance-house-renovation"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -99,6 +108,7 @@ PAGE_SOURCES = {
     "/blog/pool-companies-that-offer-financing/": ["angi_pool", "ftc_contractor"],
     "/blog/basement-waterproofing-financing/": ["angi_basement", "fema_basement", "wa_oic_flood", "mass_flood", "ftc_contractor"],
     "/blog/tree-removal-financing/": ["angi_tree", "thumbtack_tree", "lawnlove_tree", "md_tree", "ia_tree", "geico_tree", "uga_tree", "vt_arborist", "ftc_contractor"],
+    "/blog/home-addition-financing/": ["angi_add", "angi_add_room", "bankrate_add", "fixr_add", "angi_add_permit", "evans_add", "sf_assessor", "ris_add_tax", "chase_reno", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -311,6 +321,9 @@ def apply(pages_by_path):
     TR = ("Tree removal financing", "/blog/tree-removal-financing/")
     for _tp in ("/landscaping-financing/", "/fence-financing/", "/home-improvement-financing/", "/roof-financing/", "/blog/does-insurance-cover-roof-replacement/", "/blog/roof-financing-after-hail-damage/", "/blog/landscaping-companies-that-offer-financing/"):
         add_related(_tp, TR)
+    HA = ("Home addition financing", "/blog/home-addition-financing/")
+    for _ap in ("/home-improvement-financing/", "/remodel-financing/", "/blog/how-much-does-a-kitchen-remodel-cost/", "/blog/how-much-does-a-bathroom-remodel-cost/", "/blog/heloc-vs-roof-loan/", "/blog/insulation-financing/", "/blog/flooring-companies-that-offer-financing/"):
+        add_related(_ap, HA)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)

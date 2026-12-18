@@ -646,3 +646,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for tree work: record each tree and its risk, check what insurance may pay, compare three quotes line by line, and choose between a contractor plan, your own loan, home equity or cash.",
     bullets=["Tree-by-tree risk and scope sheet", "Insurance check before you hire", "Quote comparison on 12 lines", "Contractor plan, own loan or equity decision guide"],
 ))
+
+def body_addition(d):
+    d.section("Scope and budget", "Step 1 of 5")
+    d.fields([("What I am adding (room, bath, second story)", None), ("Size in sq ft", None), ("Total budget", None), ("Monthly payment I can carry", None), ("How long I plan to stay", None)])
+    d.tick_grid(["Plans or sketch drawn", "Survey and setbacks checked", "HOA rules checked", "Septic or utilities checked", "Photos of current house", "Contingency set aside", "Temporary living costs", "Furniture and finishes budgeted"])
+    d.callout("Tip", "Keep 10-15% of the budget as contingency for surprises once walls are open.")
+
+    d.section("Permits and property tax", "Step 2 of 5")
+    d.table(["Item", "Answer", "Notes"], ["General construction permit", "Plumbing permit", "Electrical permit", "HVAC permit", "Who pulls the permits?", "Inspections scheduled", "Assessor called about tax effect", "Estimated new yearly tax"])
+    d.callout("Note", "Most building departments require permits, and a buyer may later ask for proof of a final inspection.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Contractor and contact", "Design and plans included? (Y/N)", "Permits included? (Y/N)", "Foundation and framing", "Roof, windows and doors", "Electrical, plumbing, HVAC", "Total price", "Payment schedule", "Licensed and insured? (Y/N)", "Start and finish dates", "Warranty", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("How will I pay?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Home equity loan", "HELOC", "Cash-out refinance", "Personal loan", "Contractor's lender partner", "Renovation mortgage"])
+    d.h2("Risk check")
+    d.check(["Payment fits my budget with a 10% buffer", "I understand the home is collateral (if secured)", "Closing costs and fees included", "Prepayment penalty checked"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Are there closing costs or an origination fee?", "Is the loan secured by my home?", "Is there a prepayment penalty?", "How and when are funds released to the contractor?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the project", "Wait and save"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="home-addition-cost-financing-worksheet", blog="/blog/home-addition-financing/", pages=6,
+    spec=dict(title="Home Addition Budget and Financing Worksheet", tag="Home addition worksheet", kicker="Free worksheet · home addition budget and financing",
+              title_lines=["Home Addition Budget and", "Financing Worksheet"],
+              subtitle="Set the scope and budget, track permits and property tax, compare three contractor quotes and choose between a home equity loan, refinance, personal loan or contractor plan.",
+              inside=["Scope and budget sheet", "Permit and tax checklist", "Quote comparison table", "Financing options comparison", "Risk check", "Lender questions and decision"], body=body_addition),
+    headline="Budget your addition and <em>compare how to pay for it</em>",
+    pitch="A free fillable worksheet for a home addition: set the scope and budget, track permits and quotes, and compare a home equity loan, cash-out refinance, personal loan and contractor plan before you commit.",
+    bullets=["Scope and budget sheet", "Permit and property tax checklist", "Quote comparison on 12 lines", "Equity, refinance or personal loan decision guide"],
+))
