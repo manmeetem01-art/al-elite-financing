@@ -609,3 +609,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for an insulation project: record the problem areas, compare contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
     bullets=["Problem areas and scope sheet", "Quote comparison on 12 lines", "Rebate and savings checklist", "Contractor plan, own loan or equity decision guide"],
 ))
+
+def body_tree(d):
+    d.section("List the trees", "Step 1 of 5")
+    d.fields([("Number of trees and species", None), ("Height and trunk size of each", None), ("Distance to house, wires or fence", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Dead or dying", "Leaning", "Cracked or split", "Over the roof", "Near power lines", "Storm damage", "Roots lifting paving", "Photos taken"])
+    d.callout("Tip", "If a tree is on the house, ask for a separate makesafe visit first, then compare quotes for the full removal.")
+
+    d.section("Check insurance first", "Step 2 of 5")
+    d.table(["Question", "Answer", "Notes"], ["Did the tree hit a covered structure?", "Was the cause a covered event (wind, lightning)?", "Removal limit on my policy", "My deductible", "Is the tree blocking a driveway or ramp?", "Neighbor's tree? Claim filed?", "Car damaged? (auto policy claim)", "Claim number and adjuster"])
+    d.callout("Note", "Many policies pay a limited amount for removal, and removing a tree before it falls is generally not covered. Check your own policy.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and contact", "Trees included", "Stump grinding included? (Y/N)", "Haul-away included? (Y/N)", "Crane or bucket truck", "Total price", "Liability and workers' comp certificates", "Insurer called to confirm? (Y/N)", "City permit and who applies", "Deposit required", "Start date", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Insurance payout and savings applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Tree service's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Phasing check")
+    d.check(["Most dangerous tree priced alone", "Other trees priced as a second phase", "Payment compared with budget", "Under $1,500? Cash considered"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the tree service paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the work", "Pay cash"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="tree-removal-quote-financing-worksheet", blog="/blog/tree-removal-financing/", pages=6,
+    spec=dict(title="Tree Removal Quote and Financing Worksheet", tag="Tree removal worksheet", kicker="Free worksheet · tree service quotes and financing",
+              title_lines=["Tree Removal Quote and", "Financing Worksheet"],
+              subtitle="List each tree and its risk, check what insurance may pay, compare three tree service quotes on the same lines and choose between a contractor plan, your own loan, home equity or cash.",
+              inside=["Tree-by-tree risk sheet", "Insurance check", "Quote comparison table", "Finance, equity or cash calculator", "Phasing option", "Lender questions and decision"], body=body_tree),
+    headline="Compare tree service quotes and <em>decide how to pay for the work</em>",
+    pitch="A free fillable worksheet for tree work: record each tree and its risk, check what insurance may pay, compare three quotes line by line, and choose between a contractor plan, your own loan, home equity or cash.",
+    bullets=["Tree-by-tree risk and scope sheet", "Insurance check before you hire", "Quote comparison on 12 lines", "Contractor plan, own loan or equity decision guide"],
+))

@@ -38,6 +38,14 @@ S = {
     "fema_basement": ("FEMA: what flood insurance covers in a basement", "https://www.fema.gov/fact-sheet/what-does-flood-insurance-cover-basement"),
     "wa_oic_flood": ("Washington OIC: flood insurance", "https://www.insurance.wa.gov/insurance-resources/natural-disasters/disaster-preparedness/flood-insurance"),
     "mass_flood": ("Mass.gov: is my flood damage covered?", "https://www.mass.gov/info-details/is-my-flood-damage-covered"),
+    "angi_tree": ("Angi: tree removal cost", "https://angi.com/articles/how-much-does-tree-removal-cost.htm"),
+    "thumbtack_tree": ("Thumbtack: cost to remove a tree", "https://www.thumbtack.com/p/cost-to-remove-tree"),
+    "lawnlove_tree": ("LawnLove: tree removal cost", "https://lawnlove.com/blog/tree-removal-cost/"),
+    "md_tree": ("Maryland Insurance Administration: what to do if a tree falls on your property", "https://insurance.maryland.gov/Consumer/Pages/fallen-tree.aspx"),
+    "ia_tree": ("Iowa Insurance Division: tree damage and insurance", "https://iid.iowa.gov/consumer-connection/2025-08-01/august-consumer-connection-tree-damage-and-insurance"),
+    "geico_tree": ("GEICO: does homeowners insurance cover tree removal?", "https://www.geico.com/information/aboutinsurance/homeowners/does-homeowners-insurance-cover-tree-removal/"),
+    "uga_tree": ("UGA Cooperative Extension: hiring a tree care service", "https://fieldreport.caes.uga.edu/publications/C1098/hiring-a-tree-care-service/"),
+    "vt_arborist": ("Virginia Tech Extension: hiring an arborist", "https://pubs.ext.vt.edu/ANR/ANR-131/ANR-131.html"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -90,6 +98,7 @@ PAGE_SOURCES = {
     "/blog/kitchen-remodeling-companies-that-offer-financing/": ["angi_kitchen", "ftc_contractor"],
     "/blog/pool-companies-that-offer-financing/": ["angi_pool", "ftc_contractor"],
     "/blog/basement-waterproofing-financing/": ["angi_basement", "fema_basement", "wa_oic_flood", "mass_flood", "ftc_contractor"],
+    "/blog/tree-removal-financing/": ["angi_tree", "thumbtack_tree", "lawnlove_tree", "md_tree", "ia_tree", "geico_tree", "uga_tree", "vt_arborist", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -299,6 +308,9 @@ def apply(pages_by_path):
     IN = ("Insulation financing", "/blog/insulation-financing/")
     for _ip in ("/hvac-financing/", "/home-improvement-financing/", "/window-financing/", "/siding-financing/", "/blog/heat-pump-tax-credit-2026/", "/blog/ice-dams-removal-cost-insurance-prevention/", "/blog/hvac-companies-that-offer-financing/"):
         add_related(_ip, IN)
+    TR = ("Tree removal financing", "/blog/tree-removal-financing/")
+    for _tp in ("/landscaping-financing/", "/fence-financing/", "/home-improvement-financing/", "/roof-financing/", "/blog/does-insurance-cover-roof-replacement/", "/blog/roof-financing-after-hail-damage/", "/blog/landscaping-companies-that-offer-financing/"):
+        add_related(_tp, TR)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
