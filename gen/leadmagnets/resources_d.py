@@ -720,3 +720,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a driveway project: measure the job, check permits, compare three contractor quotes line by line, and decide between a contractor plan, your own loan, home equity or cash.",
     bullets=["Measurements and scope sheet", "Permit and apron checklist", "Quote comparison on 12 lines", "Contractor plan, own loan or equity decision guide"],
 ))
+
+def body_septic(d):
+    d.section("Symptoms and inspection", "Step 1 of 5")
+    d.fields([("Age of system and last pumping date", None), ("Inspection findings (summary)", None), ("Bedrooms and household size", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Slow drains", "Gurgling pipes", "Odors near tank or field", "Spongy green grass over field", "Standing water in yard", "Backups indoors", "Inspection report in writing", "As-built drawing located"])
+    d.callout("Tip", "Ask for the inspection findings in writing, and what a repair would cost compared with replacement.")
+
+    d.section("Assistance programs", "Step 2 of 5")
+    d.table(["Program", "Contact", "Eligibility", "Notes"], ["County or health department program", "State septic loan or grant", "Federal rural program (USDA)", "Nonprofit or community lender", "Town betterment loan", "Extension office list checked"])
+    d.callout("Note", "Programs, income limits and funding change. Confirm directly with each program before relying on it.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Contractor and contact", "System type recommended", "Soil test and design included? (Y/N)", "Permit included? (Y/N)", "Tank and drain field", "Excavation and restoration", "Total price", "Repair option priced? (Y/N)", "Licensed and insured? (Y/N)", "Start date and duration", "Warranty", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("How will I pay?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings or grants applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Assistance program loan", "Home equity loan / HELOC", "Own unsecured loan", "Contractor's lender partner"])
+    d.h2("Risk check")
+    d.check(["Payment fits my budget with a 10% buffer", "Assistance programs checked first", "Closing costs and fees included", "Prepayment penalty checked"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is the loan secured by my home?", "Is there a prepayment penalty?", "When is the contractor paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Repair instead", "Apply for assistance"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="septic-replacement-financing-worksheet", blog="/blog/septic-system-financing/", pages=6,
+    spec=dict(title="Septic Repair and Financing Worksheet", tag="Septic worksheet", kicker="Free worksheet · septic repair and financing",
+              title_lines=["Septic Repair and", "Financing Worksheet"],
+              subtitle="Log symptoms and inspection results, check assistance programs, compare three contractor quotes on the same lines and choose between an assistance loan, contractor plan, your own loan or home equity.",
+              inside=["Symptoms and inspection log", "Assistance program checklist", "Quote comparison table", "Financing options comparison", "Risk check", "Lender questions and decision"], body=body_septic),
+    headline="Plan your septic repair and <em>compare how to pay for it</em>",
+    pitch="A free fillable worksheet for septic work: record symptoms and inspection results, check assistance programs, compare three contractor quotes line by line, and decide between an assistance loan, contractor plan, your own loan or home equity.",
+    bullets=["Symptoms and inspection log", "Assistance program checklist", "Quote comparison on 12 lines", "Assistance, own loan or equity decision guide"],
+))
