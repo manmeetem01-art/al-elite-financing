@@ -757,3 +757,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for septic work: record symptoms and inspection results, check assistance programs, compare three contractor quotes line by line, and decide between an assistance loan, contractor plan, your own loan or home equity.",
     bullets=["Symptoms and inspection log", "Assistance program checklist", "Quote comparison on 12 lines", "Assistance, own loan or equity decision guide"],
 ))
+
+def body_painting(d):
+    d.section("Rooms and surfaces", "Step 1 of 5")
+    d.fields([("Interior, exterior or both", None), ("Home size and stories", None), ("Year home was built", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Walls", "Ceilings", "Trim and doors", "Cabinets", "Siding or stucco", "Fascia and soffit", "Garage door", "Photos taken"])
+    d.callout("Tip", "Ask each painter to price prep, paint and trim as separate lines, and to state the number of coats.")
+
+    d.section("Prep and lead-safe check", "Step 2 of 5")
+    d.table(["Item", "Answer", "Notes"], ["Home built before 1978?", "Painter lead-safe certified?", "Certification number", "Scraping and sanding needed", "Caulking and wood repair", "Pressure washing", "Primer needed", "Furniture and landscaping protection"])
+    d.callout("Note", "In pre-1978 homes, paid painters who disturb paint must be EPA lead-safe certified.")
+
+    d.section("Quote comparison", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Painter and contact", "Surfaces included", "Prep included", "Paint brand and product line", "Number of coats", "Trim and doors", "Total price", "Lead-safe certified? (Y/N)", "Licensed and insured? (Y/N)", "Start date and duration", "Warranty", "Finance offered"])
+    d.callout("Ask", "Is the price the same for cash, my own lender and your plan? Who is the lender?")
+
+    d.section("Finance, equity or cash?", "Step 4 of 5")
+    d.calc([("A", "Chosen quote", None, False), ("B", "Contingency and extras (10-15% of budget)", None, False), ("C", "Savings applied", None, False), ("D", "Amount to finance  =  A + B - C", None, True)])
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Painter's lender partner", "Own unsecured loan", "Home equity loan / HELOC", "Cash / savings"])
+    d.h2("Phasing check")
+    d.check(["Under $3,000? Cash considered", "Room by room or side by side plan", "Payment compared with budget", "Repairs priced before paint"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["What is the APR including fees, and is the rate fixed?", "Is there an origination fee, and is it deducted from the loan?", "Is any promotional period deferred interest or waived interest?", "Is there a prepayment penalty?", "When is the painter paid, and when does my first payment start?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Phase the work", "Pay cash"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="painting-quote-financing-worksheet", blog="/blog/painting-companies-that-offer-financing/", pages=6,
+    spec=dict(title="Painting Quote and Financing Worksheet", tag="Painting worksheet", kicker="Free worksheet · painting quotes and financing",
+              title_lines=["Painting Quote and", "Financing Worksheet"],
+              subtitle="List the rooms and surfaces, check prep and lead-safe needs, compare three painter quotes on the same lines and choose between a contractor plan, your own loan or cash.",
+              inside=["Rooms and surfaces scope sheet", "Prep and lead-safe checklist", "Quote comparison table", "Finance, equity or cash calculator", "Phasing option", "Lender questions and decision"], body=body_painting),
+    headline="Compare painting quotes and <em>decide how to pay for the job</em>",
+    pitch="A free fillable worksheet for a painting project: list the rooms or surfaces, check lead-safe and prep needs, compare three painter quotes line by line, and decide between a contractor plan, your own loan or cash.",
+    bullets=["Rooms and surfaces scope sheet", "Prep and lead-safe checklist", "Quote comparison on 12 lines", "Contractor plan, own loan or cash decision guide"],
+))

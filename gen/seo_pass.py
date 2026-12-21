@@ -86,6 +86,15 @@ S = {
     "umd_septic": ("University of Maryland Extension: financial resources for septics", "https://extension.umd.edu/resource/financial-resources-septics"),
     "psu_septic": ("Penn State Extension: funding for well and septic repairs", "https://extension.psu.edu/funding-for-private-well-and-septic-system-repairs"),
     "ri_septic": ("Rhode Island DEM: SepticSmart homeowners", "https://dem.ri.gov/programs/water/owts/homeowners.php"),
+    "angi_paint_ext": ("Angi: cost to paint a house exterior", "https://www.angi.com/articles/how-much-does-it-cost-paint-house.htm"),
+    "angi_paint_int": ("Angi: cost to paint the interior of a house", "https://www.angi.com/articles/7-tips-refresh-interior-walls.htm"),
+    "angi_paint_trim": ("Angi: cost to paint trim", "https://www.angi.com/articles/paint-trim-cost.htm"),
+    "angi_painters": ("Angi: how much painters charge", "https://www.angi.com/articles/how-much-do-painters-charge.htm"),
+    "nw_paint": ("NerdWallet: cost to paint a house", "https://www.nerdwallet.com/home-ownership/home-improvement/learn/save-on-cost-to-paint-a-house"),
+    "tioh_paint": ("This Old House: exterior painting cost", "https://www.thisoldhouse.com/painting/exterior-painting-cost"),
+    "epa_rrp": ("EPA: Lead Renovation, Repair and Painting Program", "https://www.epa.gov/lead/renovation-repair-and-painting-program"),
+    "epa_rrp_consumer": ("EPA: RRP Program for consumers, find a contractor", "https://www.epa.gov/lead/findacontractor"),
+    "epa_rrp_faq": ("EPA: RRP Rule frequently asked questions", "https://www.epa.gov/lead/frequent-questions-general-information-about-rrp-rule"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -142,6 +151,7 @@ PAGE_SOURCES = {
     "/blog/home-addition-financing/": ["angi_add", "angi_add_room", "bankrate_add", "fixr_add", "angi_add_permit", "evans_add", "sf_assessor", "ris_add_tax", "chase_reno", "ftc_contractor"],
     "/blog/concrete-driveway-financing/": ["angi_drive", "thumbtack_drive", "homeguide_drive", "nerdwallet_drive", "angi_drive_thick", "pca_drive", "cn_drive", "nola_drive", "bloomington_drive", "ofallon_drive", "gr_drive", "bv_apron", "atb_joints", "ftc_contractor"],
     "/blog/septic-system-financing/": ["angi_septic", "angi_septic_field", "angi_septic_repair", "angi_septic_permit", "angi_cesspool", "bv_septic", "wtop_septic", "epa_septic_fund", "epa_septic_care", "epa_septic_faq", "epa_septic_guide", "wa_septic", "mi_septic", "ma_septic", "or_septic", "umd_septic", "psu_septic", "ri_septic", "ftc_contractor"],
+    "/blog/painting-companies-that-offer-financing/": ["angi_paint_ext", "angi_paint_int", "angi_paint_trim", "angi_painters", "nw_paint", "tioh_paint", "epa_rrp", "epa_rrp_consumer", "epa_rrp_faq", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -363,6 +373,9 @@ def apply(pages_by_path):
     SS = ("Septic system financing", "/blog/septic-system-financing/")
     for _sp in ("/home-improvement-financing/", "/blog/home-addition-financing/", "/blog/concrete-driveway-financing/", "/blog/heloc-vs-roof-loan/", "/blog/tree-removal-financing/", "/blog/landscaping-companies-that-offer-financing/"):
         add_related(_sp, SS)
+    PN = ("Painting companies that offer financing", "/blog/painting-companies-that-offer-financing/")
+    for _pp in ("/home-improvement-financing/", "/blog/siding-companies-that-offer-financing/", "/blog/flooring-companies-that-offer-financing/", "/blog/deck-companies-that-offer-financing/", "/blog/fence-companies-that-offer-financing/", "/blog/concrete-driveway-financing/"):
+        add_related(_pp, PN)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
