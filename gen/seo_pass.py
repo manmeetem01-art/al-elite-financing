@@ -95,6 +95,21 @@ S = {
     "epa_rrp": ("EPA: Lead Renovation, Repair and Painting Program", "https://www.epa.gov/lead/renovation-repair-and-painting-program"),
     "epa_rrp_consumer": ("EPA: RRP Program for consumers, find a contractor", "https://www.epa.gov/lead/findacontractor"),
     "epa_rrp_faq": ("EPA: RRP Rule frequently asked questions", "https://www.epa.gov/lead/frequent-questions-general-information-about-rrp-rule"),
+    "angi_adu": ("Angi: how much do ADUs cost", "https://angi.com/articles/how-much-do-adu-costs.htm"),
+    "angi_adu_types": ("Angi: types of ADUs", "https://www.angi.com/articles/adu-types.htm"),
+    "homeguide_adu": ("HomeGuide: cost to build an ADU", "https://homeguide.com/costs/adu-cost"),
+    "homes_adu": ("Homes.com: what is an ADU", "https://www.homes.com/learn/what-is-an-adu/"),
+    "latestcost_adu": ("LatestCost: cost to add an ADU", "https://latestcost.com/how-much-does-it-cost-add-adu/"),
+    "fannie_adu": ("Fannie Mae: Accessory Dwelling Units", "https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/accessory-dwelling-units"),
+    "fannie_homestyle_faq": ("Fannie Mae: HomeStyle Renovation FAQs", "https://singlefamily.fanniemae.com/learning-center/originating-and-underwriting/faqs-homestyle-renovation"),
+    "fannie_homestyle_guide": ("Fannie Mae Selling Guide: HomeStyle Renovation mortgages", "https://selling-guide.fanniemae.com/sel/b5-3.2-01/homestyle-renovation-mortgages"),
+    "fannie_sel_2025": ("Fannie Mae: Selling Guide announcement SEL-2025-10", "https://singlefamily.fanniemae.com/media/document/pdf/announcement-sel-2025-10-selling-guide-updates"),
+    "freddie_adu": ("Freddie Mac: ADU FAQ", "https://sf.freddiemac.com/faqs/accessory-dwelling-unit-faq"),
+    "mr_adu": ("The Mortgage Reports: home equity loan for ADU or addition", "https://themortgagereports.com/135027/home-equity-loan-for-adu-or-addition"),
+    "casita_adu": ("Casita Coalition: ADU Finance Guide for Homeowners (California HCD)", "https://www.hcd.ca.gov/policy-research/accessorydwellingunits/docs/cc%20adu%20finance%20guide%20for%20homeowners%20v5%203.18.21_ada.pdf"),
+    "lower_adu": ("Lower: ADU financing options explained", "https://www.lower.com/mortgages/adu-financing-options-explained"),
+    "bhg_adu": ("BHG Financial: how to finance an ADU", "https://bhgfinancial.com/personal-loans/home-improvement/how-to-finance-an-adu"),
+    "chicago_adu": ("Chicago Cityscape: ADU funding and financing", "https://publish.obsidian.md/chicagocityscape/adufunding"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -152,6 +167,7 @@ PAGE_SOURCES = {
     "/blog/concrete-driveway-financing/": ["angi_drive", "thumbtack_drive", "homeguide_drive", "nerdwallet_drive", "angi_drive_thick", "pca_drive", "cn_drive", "nola_drive", "bloomington_drive", "ofallon_drive", "gr_drive", "bv_apron", "atb_joints", "ftc_contractor"],
     "/blog/septic-system-financing/": ["angi_septic", "angi_septic_field", "angi_septic_repair", "angi_septic_permit", "angi_cesspool", "bv_septic", "wtop_septic", "epa_septic_fund", "epa_septic_care", "epa_septic_faq", "epa_septic_guide", "wa_septic", "mi_septic", "ma_septic", "or_septic", "umd_septic", "psu_septic", "ri_septic", "ftc_contractor"],
     "/blog/painting-companies-that-offer-financing/": ["angi_paint_ext", "angi_paint_int", "angi_paint_trim", "angi_painters", "nw_paint", "tioh_paint", "epa_rrp", "epa_rrp_consumer", "epa_rrp_faq", "ftc_contractor"],
+    "/blog/adu-financing/": ["angi_adu", "angi_adu_types", "homeguide_adu", "homes_adu", "latestcost_adu", "fannie_adu", "fannie_homestyle_faq", "fannie_homestyle_guide", "fannie_sel_2025", "freddie_adu", "mr_adu", "casita_adu", "lower_adu", "bhg_adu", "chicago_adu", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -376,6 +392,9 @@ def apply(pages_by_path):
     PN = ("Painting companies that offer financing", "/blog/painting-companies-that-offer-financing/")
     for _pp in ("/home-improvement-financing/", "/blog/siding-companies-that-offer-financing/", "/blog/flooring-companies-that-offer-financing/", "/blog/deck-companies-that-offer-financing/", "/blog/fence-companies-that-offer-financing/", "/blog/concrete-driveway-financing/"):
         add_related(_pp, PN)
+    AN = ("ADU financing", "/blog/adu-financing/")
+    for _pp in ("/home-improvement-financing/", "/blog/home-addition-financing/", "/blog/basement-waterproofing-financing/", "/blog/garage-door-companies-that-offer-financing/", "/blog/concrete-driveway-financing/"):
+        add_related(_pp, AN)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)

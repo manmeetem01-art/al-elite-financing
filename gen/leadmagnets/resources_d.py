@@ -794,3 +794,39 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a painting project: list the rooms or surfaces, check lead-safe and prep needs, compare three painter quotes line by line, and decide between a contractor plan, your own loan or cash.",
     bullets=["Rooms and surfaces scope sheet", "Prep and lead-safe checklist", "Quote comparison on 12 lines", "Contractor plan, own loan or cash decision guide"],
 ))
+
+def body_adu(d):
+    d.section("ADU type and scope", "Step 1 of 5")
+    d.fields([("ADU type (garage, basement, attached, detached, above-garage, junior)", None), ("Planned square footage", None), ("Use (family, rental, both)", None), ("Total budget", None), ("Monthly payment I can carry", None)])
+    d.tick_grid(["Zoning allows an ADU", "Permit path confirmed", "Utilities located", "Parking rules checked", "HOA rules checked", "Insurer to be notified"])
+    d.callout("Tip", "Confirm the unit is legal and permitted before you apply. A lender can only finance what local rules allow.")
+
+    d.section("Cost budget", "Step 2 of 5")
+    d.table(["Item", "Estimate", "Notes"], ["Design and plans", "Permits and fees", "Site work and utilities", "Foundation or structure", "Framing, roof and windows", "Plumbing and electrical", "Kitchen and bath", "Appliances and finishes", "Contingency (10-15%)"])
+    d.calc([("A", "Hard costs", None, False), ("B", "Soft costs", None, False), ("C", "Contingency", None, False), ("D", "Total budget  =  A + B + C", None, True)])
+
+    d.section("Compare three bids", "Step 3 of 5")
+    d.table(["Line", "Bid 1", "Bid 2", "Bid 3"], ["Builder and contact", "Scope and square feet", "Design included?", "Permits included?", "Utility connections", "Appliances included?", "Total price", "Payment milestones", "Licensed and insured? (Y/N)", "ADU projects completed", "Schedule", "Warranty"])
+    d.callout("Ask", "What does the bid leave out? Trenching, appliances, design and permit fees are common gaps.")
+
+    d.section("Loan comparison", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Rate fixed?"], ["Home equity loan", "HELOC", "Renovation mortgage (HomeStyle / CHOICE / 203k)", "Construction loan", "Unsecured personal loan"])
+    d.h2("Rental check")
+    d.calc([("A", "Realistic monthly rent", None, False), ("B", "Monthly loan payment", None, False), ("C", "Tax, insurance and upkeep", None, False), ("D", "Monthly gap  =  B + C - A", None, True)])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["Does this loan fund an ADU, and must it be permitted before closing?", "APR including fees, and is it fixed or variable?", "How are funds released: lump sum, draws or inspections?", "Any origination fee, closing cost or prepayment penalty?", "If refinancing, how does the rate compare with my current mortgage?", "Does checking my options use a soft or hard inquiry?"])
+    d.tick_grid(["Bid 1", "Bid 2", "Bid 3", "Equity loan", "Renovation loan", "Construction loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="adu-cost-financing-worksheet", blog="/blog/adu-financing/", pages=6,
+    spec=dict(title="ADU Cost and Financing Worksheet", tag="ADU worksheet", kicker="Free worksheet · ADU cost and financing",
+              title_lines=["ADU Cost and", "Financing Worksheet"],
+              subtitle="Pick the ADU type, build a hard and soft cost budget, compare three builder bids and weigh equity, renovation and construction loans side by side.",
+              inside=["ADU type and scope sheet", "Hard and soft cost budget", "Three-bid comparison table", "Loan comparison", "Rental check", "Lender questions and decision"], body=body_adu),
+    headline="Budget your ADU and <em>compare how to pay for it</em>",
+    pitch="A free fillable worksheet for an accessory dwelling unit: pick the ADU type, build a hard and soft cost budget, compare three builder bids line by line, and weigh equity, renovation and construction loans side by side.",
+    bullets=["ADU type and scope sheet", "Hard and soft cost budget", "Three-bid comparison on 12 lines", "Loan comparison and rental check"],
+))
