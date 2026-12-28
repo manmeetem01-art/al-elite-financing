@@ -866,3 +866,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a mold problem: record the affected areas and moisture source, check what your insurance may pay, compare three remediation quotes line by line, and decide how to cover the balance.",
     bullets=["Affected areas and moisture source log", "Insurance coverage check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
 ))
+
+
+def body_stair(d):
+    d.section("Staircase and needs", "Step 1 of 5")
+    d.fields([("Staircase type (straight / curved / outdoor)", None), ("Number of steps and landings", None), ("Who will use the lift", None), ("Needed by (date)", None), ("Total budget", None)])
+    d.tick_grid(["In-home survey booked", "Doctor's letter requested", "Stairs measured", "Power outlet nearby", "Battery backup wanted", "Folding rail or seat needed"])
+    d.callout("Tip", "Curved rails are built to your exact stairs, so insist on an in-home measurement before you pay a deposit.")
+
+    d.section("Funding sources check", "Step 2 of 5")
+    d.table(["Source", "Eligible? (Y/N)", "Amount", "Contact / notes"], ["Medicare Advantage home benefit", "State Medicaid waiver", "Area Agency on Aging", "VA grant (SAH / SHA)", "Nonprofit or local program", "Employer or family help"])
+    d.calc([("A", "Total expected cost", None, False), ("B", "Outside help expected", None, False), ("C", "Estimated tax benefit (ask a pro)", None, False), ("D", "Balance to cover  =  A - B", None, True)])
+
+    d.section("Compare three quotes", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and contact", "Lift model and type", "Rail length / curves", "Installation included?", "Power / battery backup", "Optional features", "Total price", "Warranty (parts and labor)", "Service and repair terms", "Delivery and install date", "Used or new", "Finance offered"])
+    d.callout("Ask", "What happens if the rail does not fit, and who services the lift after the warranty?")
+
+    d.section("How to pay the balance", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Funds in (days)"], ["Savings", "Own unsecured loan", "Home equity loan / HELOC", "Dealer lender plan", "Rental"])
+    d.h2("Fit check")
+    d.check(["Monthly payment fits my budget", "Funding timing matches install date", "Deposit amount confirmed", "Benefit approval received first"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["APR including fees, and is it fixed?", "Any origination fee deducted from the loan?", "Any deferred interest promotion?", "Prepayment penalty if a grant pays later?", "Soft or hard inquiry to check options?", "How fast does the loan fund?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Savings", "Personal loan", "Equity loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="stair-lift-quote-financing-worksheet", blog="/blog/stair-lift-financing/", pages=6,
+    spec=dict(title="Stair Lift Quote and Financing Worksheet", tag="Stair lift worksheet", kicker="Free worksheet · stair lift quotes and financing",
+              title_lines=["Stair Lift Quote", "and Financing Worksheet"],
+              subtitle="Record your staircase and needs, check every funding source that may help, compare three dealer quotes and plan how to cover the balance.",
+              inside=["Staircase and needs checklist", "Funding sources check", "Quote comparison table", "Balance calculator", "Fit check", "Lender questions and decision"], body=body_stair),
+    headline="Compare stair lift quotes and <em>find help paying</em>",
+    pitch="A free fillable worksheet for a stair lift purchase: record your staircase and needs, check every funding source that may help, compare three dealer quotes line by line, and decide how to cover the balance.",
+    bullets=["Staircase and needs checklist", "Funding sources check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
+))

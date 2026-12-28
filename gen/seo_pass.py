@@ -120,6 +120,17 @@ S = {
     "nw_mold_ins": ("NerdWallet: does homeowners insurance cover mold", "https://www.nerdwallet.com/insurance/homeowners/learn/does-homeowners-insurance-cover-mold"),
     "insurance_com_mold": ("Insurance.com: when does homeowners insurance cover mold", "https://www.insurance.com/home-and-renters-insurance/coverage/mold-damage.aspx"),
     "experian_mold": ("Experian: does homeowners insurance cover mold", "https://experian.com/blogs/ask-experian/does-homeowners-insurance-cover-mold"),
+    "angi_stair": ("Angi: stair lift cost", "https://www.angi.com/articles/how-much-stair-lift-cost.htm"),
+    "angi_curved": ("Angi: curved stair lift cost", "https://www.angi.com/articles/curved-stair-chair-lift-cost.htm"),
+    "modernize_stair": ("Modernize: stairlift cost guide", "https://modernize.com/stair-lifts/cost-guide"),
+    "homeguide_stair": ("HomeGuide: stair lift cost", "https://homeguide.com/costs/stair-lift-cost"),
+    "ncoa_stair": ("NCOA: Medicare and stair lifts", "https://www.ncoa.org/article/medicare-and-stair-lifts/"),
+    "ca_stair_ins": ("ConsumerAffairs: does insurance cover stair lifts", "https://www.consumeraffairs.com/homeowners/does-insurance-cover-stair-lifts.html"),
+    "aarp_home_safety": ("AARP: Medicare and home safety equipment", "https://www.aarp.org/health/medicare-qa-tool/does-medicare-cover-home-safety-equipment.html"),
+    "va_hisa": ("VA Prosthetics: HISA grant", "https://www.prosthetics.va.gov/psas/HISA2.asp"),
+    "irs_p502": ("IRS Publication 502: medical and dental expenses", "https://www.irs.gov/publications/p502"),
+    "aarp_med_tax": ("AARP: medical tax deductions", "https://www.aarp.org/money/taxes/info-2024/medical-tax-deductions.html"),
+    "latestcost_stair": ("LatestCost: stair lift cost comparison", "https://latestcost.com/stair-lift-cost-comparison-straight-curved-used-models/"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -179,6 +190,7 @@ PAGE_SOURCES = {
     "/blog/painting-companies-that-offer-financing/": ["angi_paint_ext", "angi_paint_int", "angi_paint_trim", "angi_painters", "nw_paint", "tioh_paint", "epa_rrp", "epa_rrp_consumer", "epa_rrp_faq", "ftc_contractor"],
     "/blog/adu-financing/": ["angi_adu", "angi_adu_types", "homeguide_adu", "homes_adu", "latestcost_adu", "fannie_adu", "fannie_homestyle_faq", "fannie_homestyle_guide", "fannie_sel_2025", "freddie_adu", "mr_adu", "casita_adu", "lower_adu", "bhg_adu", "chicago_adu", "ftc_contractor"],
     "/blog/mold-remediation-financing/": ["tioh_mold", "angi_mold", "homeguide_mold", "epa_mold_cleanup", "epa_mold_guide", "tdi_mold", "md_storm", "nw_mold_ins", "insurance_com_mold", "experian_mold", "ftc_contractor"],
+    "/blog/stair-lift-financing/": ["angi_stair", "angi_curved", "modernize_stair", "homeguide_stair", "ncoa_stair", "ca_stair_ins", "aarp_home_safety", "va_hisa", "irs_p502", "aarp_med_tax", "latestcost_stair"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -409,6 +421,9 @@ def apply(pages_by_path):
     MN = ("Mold remediation financing", "/blog/mold-remediation-financing/")
     for _pp in ("/home-improvement-financing/", "/blog/basement-waterproofing-financing/", "/blog/insulation-financing/", "/blog/does-insurance-cover-foundation-repair/", "/blog/what-to-do-if-pipes-freeze/"):
         add_related(_pp, MN)
+    SL = ("Stair lift financing", "/blog/stair-lift-financing/")
+    for _sp in ["/home-improvement-financing/", "/blog/adu-financing/", "/blog/home-addition-financing/", "/remodel-financing/bathroom/"]:
+        add_related(_sp, SL)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
