@@ -830,3 +830,39 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for an accessory dwelling unit: pick the ADU type, build a hard and soft cost budget, compare three builder bids line by line, and weigh equity, renovation and construction loans side by side.",
     bullets=["ADU type and scope sheet", "Hard and soft cost budget", "Three-bid comparison on 12 lines", "Loan comparison and rental check"],
 ))
+
+def body_mold(d):
+    d.section("Affected areas and moisture source", "Step 1 of 5")
+    d.fields([("Where mold was found", None), ("Estimated square feet affected", None), ("Date first noticed", None), ("Suspected moisture source", None), ("Total budget", None)])
+    d.tick_grid(["Photos taken", "Leak or source located", "Source repaired or quoted", "Area dried within 24-48 hrs", "Insurer contacted", "Sewage or flood involved"])
+    d.callout("Tip", "The EPA says mold will most likely come back if the water problem is not fixed. Quote the source repair too.")
+
+    d.section("Insurance check", "Step 2 of 5")
+    d.table(["Question", "Answer", "Notes"], ["Cause: sudden event or gradual leak?", "Policy covers the cause?", "Mold limit or sub-limit", "Deductible", "Flood policy in place?", "Claim number", "Adjuster contact"])
+    d.calc([("A", "Total expected cost", None, False), ("B", "Insurance payout expected", None, False), ("C", "Deductible", None, False), ("D", "Balance to cover  =  A - B + C", None, True)])
+
+    d.section("Compare three quotes", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and contact", "Area and method", "Containment included?", "Materials removed", "Repairs and rebuild included?", "Source repair included?", "Total price", "Experience and references", "Licensed and insured? (Y/N)", "Start date and duration", "Warranty", "Finance offered"])
+    d.callout("Ask", "How will you contain the area, and how will you tell me the job is finished?")
+
+    d.section("How to pay the balance", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Funds in (days)"], ["Savings", "Own unsecured loan", "Home equity loan / HELOC", "Company lender plan", "Insurance payout"])
+    d.h2("Speed check")
+    d.check(["Work can start within days", "Loan funds fast enough", "Deposit amount confirmed", "Payout timing known"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["APR including fees, and is it fixed?", "How quickly can the loan fund?", "Any origination fee deducted from the loan?", "Any deferred interest promotion?", "Prepayment penalty if insurance pays later?", "Soft or hard inquiry to check options?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Savings", "Personal loan", "Equity loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="mold-remediation-quote-financing-worksheet", blog="/blog/mold-remediation-financing/", pages=6,
+    spec=dict(title="Mold Remediation Quote and Financing Worksheet", tag="Mold worksheet", kicker="Free worksheet · mold quotes and financing",
+              title_lines=["Mold Remediation Quote", "and Financing Worksheet"],
+              subtitle="Log the affected areas and moisture source, check what insurance may pay, compare three remediation quotes and plan how to cover the balance.",
+              inside=["Areas and moisture source log", "Insurance coverage check", "Quote comparison table", "Balance calculator", "Speed check", "Lender questions and decision"], body=body_mold),
+    headline="Compare mold remediation quotes and <em>plan how to pay</em>",
+    pitch="A free fillable worksheet for a mold problem: record the affected areas and moisture source, check what your insurance may pay, compare three remediation quotes line by line, and decide how to cover the balance.",
+    bullets=["Affected areas and moisture source log", "Insurance coverage check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
+))

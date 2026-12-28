@@ -110,6 +110,16 @@ S = {
     "lower_adu": ("Lower: ADU financing options explained", "https://www.lower.com/mortgages/adu-financing-options-explained"),
     "bhg_adu": ("BHG Financial: how to finance an ADU", "https://bhgfinancial.com/personal-loans/home-improvement/how-to-finance-an-adu"),
     "chicago_adu": ("Chicago Cityscape: ADU funding and financing", "https://publish.obsidian.md/chicagocityscape/adufunding"),
+    "tioh_mold": ("This Old House: mold remediation cost", "https://www.thisoldhouse.com/foundations/mold-remediation-cost"),
+    "angi_mold": ("Angi: how much does mold remediation cost", "https://angi.com/articles/how-much-does-mold-remediation-service-cost.htm"),
+    "homeguide_mold": ("HomeGuide: mold remediation cost", "https://www.homeguide.com/costs/mold-removal-cost"),
+    "epa_mold_cleanup": ("EPA: Mold cleanup in your home", "https://www.epa.gov/mold/mold-cleanup-your-home"),
+    "epa_mold_guide": ("EPA: A brief guide to mold, moisture and your home", "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"),
+    "tdi_mold": ("Texas Department of Insurance: mold coverage", "https://www.tdi.texas.gov/tips/mold-coverage.html"),
+    "md_storm": ("Maryland Insurance Administration: storm related damage FAQs", "https://insurance.maryland.gov/Consumer/Documents/publicnew/Storm-Related-Damage-FAQs.pdf"),
+    "nw_mold_ins": ("NerdWallet: does homeowners insurance cover mold", "https://www.nerdwallet.com/insurance/homeowners/learn/does-homeowners-insurance-cover-mold"),
+    "insurance_com_mold": ("Insurance.com: when does homeowners insurance cover mold", "https://www.insurance.com/home-and-renters-insurance/coverage/mold-damage.aspx"),
+    "experian_mold": ("Experian: does homeowners insurance cover mold", "https://experian.com/blogs/ask-experian/does-homeowners-insurance-cover-mold"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -168,6 +178,7 @@ PAGE_SOURCES = {
     "/blog/septic-system-financing/": ["angi_septic", "angi_septic_field", "angi_septic_repair", "angi_septic_permit", "angi_cesspool", "bv_septic", "wtop_septic", "epa_septic_fund", "epa_septic_care", "epa_septic_faq", "epa_septic_guide", "wa_septic", "mi_septic", "ma_septic", "or_septic", "umd_septic", "psu_septic", "ri_septic", "ftc_contractor"],
     "/blog/painting-companies-that-offer-financing/": ["angi_paint_ext", "angi_paint_int", "angi_paint_trim", "angi_painters", "nw_paint", "tioh_paint", "epa_rrp", "epa_rrp_consumer", "epa_rrp_faq", "ftc_contractor"],
     "/blog/adu-financing/": ["angi_adu", "angi_adu_types", "homeguide_adu", "homes_adu", "latestcost_adu", "fannie_adu", "fannie_homestyle_faq", "fannie_homestyle_guide", "fannie_sel_2025", "freddie_adu", "mr_adu", "casita_adu", "lower_adu", "bhg_adu", "chicago_adu", "ftc_contractor"],
+    "/blog/mold-remediation-financing/": ["tioh_mold", "angi_mold", "homeguide_mold", "epa_mold_cleanup", "epa_mold_guide", "tdi_mold", "md_storm", "nw_mold_ins", "insurance_com_mold", "experian_mold", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -395,6 +406,9 @@ def apply(pages_by_path):
     AN = ("ADU financing", "/blog/adu-financing/")
     for _pp in ("/home-improvement-financing/", "/blog/home-addition-financing/", "/blog/basement-waterproofing-financing/", "/blog/garage-door-companies-that-offer-financing/", "/blog/concrete-driveway-financing/"):
         add_related(_pp, AN)
+    MN = ("Mold remediation financing", "/blog/mold-remediation-financing/")
+    for _pp in ("/home-improvement-financing/", "/blog/basement-waterproofing-financing/", "/blog/insulation-financing/", "/blog/does-insurance-cover-foundation-repair/", "/blog/what-to-do-if-pipes-freeze/"):
+        add_related(_pp, MN)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
