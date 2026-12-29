@@ -131,6 +131,14 @@ S = {
     "irs_p502": ("IRS Publication 502: medical and dental expenses", "https://www.irs.gov/publications/p502"),
     "aarp_med_tax": ("AARP: medical tax deductions", "https://www.aarp.org/money/taxes/info-2024/medical-tax-deductions.html"),
     "latestcost_stair": ("LatestCost: stair lift cost comparison", "https://latestcost.com/stair-lift-cost-comparison-straight-curved-used-models/"),
+    "angi_pergola": ("Angi: pergola cost", "https://www.angi.com/articles/how-much-does-it-cost-build-pergola.htm"),
+    "angi_motor_pergola": ("Angi: motorized pergola cost", "https://www.angi.com/articles/motorized-pergola-cost.htm"),
+    "lawnlove_pergola": ("Lawn Love: pergola cost", "https://lawnlove.com/blog/pergola-cost/"),
+    "fixr_pergola": ("Fixr: cost to build a pergola", "https://www.fixr.com/costs/build-pergola"),
+    "bobvila_pergola": ("Bob Vila: what is a pergola", "https://www.bobvila.com/articles/what-is-a-pergola.md"),
+    "homelight_pergola": ("HomeLight: front porch pergola and curb appeal", "https://www.homelight.com/blog/front-porch-pergola-curb-appeal/"),
+    "signal_pergola": ("Santa Clarita Valley Signal: building a pergola", "https://signalscv.com/2026/08/building-a-pergola-what-to-know-before-you-start/"),
+    "flex_pergola": ("Flex Patio: permit or HOA approval for a motorized pergola", "https://flexpatio.com/blogs/news/do-you-need-a-permit-or-hoa-approval-for-a-motorized-pergola"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -191,6 +199,7 @@ PAGE_SOURCES = {
     "/blog/adu-financing/": ["angi_adu", "angi_adu_types", "homeguide_adu", "homes_adu", "latestcost_adu", "fannie_adu", "fannie_homestyle_faq", "fannie_homestyle_guide", "fannie_sel_2025", "freddie_adu", "mr_adu", "casita_adu", "lower_adu", "bhg_adu", "chicago_adu", "ftc_contractor"],
     "/blog/mold-remediation-financing/": ["tioh_mold", "angi_mold", "homeguide_mold", "epa_mold_cleanup", "epa_mold_guide", "tdi_mold", "md_storm", "nw_mold_ins", "insurance_com_mold", "experian_mold", "ftc_contractor"],
     "/blog/stair-lift-financing/": ["angi_stair", "angi_curved", "modernize_stair", "homeguide_stair", "ncoa_stair", "ca_stair_ins", "aarp_home_safety", "va_hisa", "irs_p502", "aarp_med_tax", "latestcost_stair"],
+    "/blog/pergola-financing/": ["angi_pergola", "angi_motor_pergola", "lawnlove_pergola", "fixr_pergola", "bobvila_pergola", "homelight_pergola", "signal_pergola", "flex_pergola", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -424,6 +433,9 @@ def apply(pages_by_path):
     SL = ("Stair lift financing", "/blog/stair-lift-financing/")
     for _sp in ["/home-improvement-financing/", "/blog/adu-financing/", "/blog/home-addition-financing/", "/remodel-financing/bathroom/"]:
         add_related(_sp, SL)
+    PG = ("Pergola financing", "/blog/pergola-financing/")
+    for _pp in ["/home-improvement-financing/", "/deck-financing/", "/landscaping-financing/", "/blog/concrete-driveway-financing/"]:
+        add_related(_pp, PG)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)

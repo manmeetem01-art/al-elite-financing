@@ -903,3 +903,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a stair lift purchase: record your staircase and needs, check every funding source that may help, compare three dealer quotes line by line, and decide how to cover the balance.",
     bullets=["Staircase and needs checklist", "Funding sources check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
 ))
+
+
+def body_pergola(d):
+    d.section("Size, material and site", "Step 1 of 5")
+    d.fields([("Location (patio, yard, attached)", None), ("Size (length x width, sq ft)", None), ("Material (wood / aluminum / vinyl / fiberglass)", None), ("Roof type (open / fixed / motorized)", None), ("Total budget", None)])
+    d.tick_grid(["Slab or footings needed", "Electrical for lights or fan", "Attached to the house", "Drainage checked", "Wind and snow load asked", "Photos of the site taken"])
+    d.callout("Tip", "Materials make up most of the cost, so compare the same material and size across every quote.")
+
+    d.section("Permit and HOA check", "Step 2 of 5")
+    d.table(["Question", "Answer", "Who to ask"], ["Building permit needed?", "Electrical permit needed?", "HOA approval needed?", "Height and size limits", "Setback from property line", "Who pulls the permit?", "Inspection required?"])
+    d.calc([("A", "Structure and install price", None, False), ("B", "Slab, footings and site work", None, False), ("C", "Electrical, permit and HOA fees", None, False), ("D", "Total project cost  =  A + B + C", None, True)])
+
+    d.section("Compare three quotes", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and contact", "Material and size", "Roof type", "Footings / slab included?", "Electrical included?", "Permit handled by", "Total price", "Frame warranty", "Motor / controls warranty", "Start date and duration", "Engineered for local loads?", "Finance offered"])
+    d.callout("Ask", "Who pulls the permit, and is the structure engineered for our wind and snow loads?")
+
+    d.section("How to pay the balance", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Secured by home?"], ["Savings", "Own unsecured loan", "Home equity loan / HELOC", "Installer lender plan", "Phase the project"])
+    d.h2("Fit check")
+    d.check(["Monthly payment fits my budget", "Loan term not longer than the structure's life", "Deposit amount confirmed", "Permit approved before work starts"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["APR including fees, and is it fixed?", "Any origination fee deducted from the loan?", "Any deferred interest promotion?", "Prepayment penalty?", "Soft or hard inquiry to check options?", "What if I miss payments on a secured loan?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Savings", "Personal loan", "Equity loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="pergola-quote-financing-worksheet", blog="/blog/pergola-financing/", pages=6,
+    spec=dict(title="Pergola Quote and Financing Worksheet", tag="Pergola worksheet", kicker="Free worksheet · pergola quotes and financing",
+              title_lines=["Pergola Quote", "and Financing Worksheet"],
+              subtitle="Record the size, material and site details, run the permit and HOA checks, compare three installer quotes and plan how to pay.",
+              inside=["Size, material and site checklist", "Permit and HOA check", "Quote comparison table", "Project cost calculator", "Fit check", "Lender questions and decision"], body=body_pergola),
+    headline="Compare pergola quotes and <em>plan the payment</em>",
+    pitch="A free fillable worksheet for a pergola project: record the size, material and site details, run the permit and HOA checks, compare three installer quotes line by line, and decide how to pay.",
+    bullets=["Size, material and site checklist", "Permit and HOA check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
+))
