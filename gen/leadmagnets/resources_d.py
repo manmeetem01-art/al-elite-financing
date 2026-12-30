@@ -940,3 +940,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a pergola project: record the size, material and site details, run the permit and HOA checks, compare three installer quotes line by line, and decide how to pay.",
     bullets=["Size, material and site checklist", "Permit and HOA check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
 ))
+
+
+def body_ev(d):
+    d.section("Panel and wiring run", "Step 1 of 5")
+    d.fields([("Charger location (garage, driveway)", None), ("Distance from panel (feet)", None), ("Panel size (amps) and open slots", None), ("Vehicle and charging speed needed", None), ("Total budget", None)])
+    d.tick_grid(["Panel photo taken", "Load calculation requested", "Dedicated circuit needed", "Hardwired or plug-in (NEMA 14-50)", "Wi-Fi or smart features wanted", "Trenching or conduit run needed"])
+    d.callout("Tip", "Distance from the panel and panel capacity are the two biggest cost drivers. Ask for a written load calculation.")
+
+    d.section("Permit and incentive check", "Step 2 of 5")
+    d.table(["Question", "Answer", "Who to ask"], ["Permit required and fee", "Who pulls the permit?", "Inspection required?", "Utility rebate available?", "Pre-approval needed for rebate?", "State incentive available?", "Time-of-use rate plan"])
+    d.calc([("A", "Charger hardware", None, False), ("B", "Installation and permit", None, False), ("C", "Panel upgrade (if needed)", None, False), ("D", "Rebates and incentives", None, False), ("E", "Balance to cover  =  A + B + C - D", None, True)])
+
+    d.section("Compare three quotes", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Electrician and license no.", "Charger model supplied", "Wiring run length", "Panel work included?", "Permit and inspection included?", "Load calculation provided?", "Total price", "Labor warranty", "Hardware warranty", "Start date and duration", "Insured? (Y/N)", "Finance offered"])
+    d.callout("Ask", "Is the load calculation in writing, and does the quote include the permit and inspection?")
+
+    d.section("How to pay the balance", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Minimum loan"], ["Savings", "Own unsecured loan", "Home equity loan / HELOC", "Electrician lender plan", "Utility rebate"])
+    d.h2("Fit check")
+    d.check(["Interest cost is worth it for this size of job", "Rebate pre-approval handled first", "Deposit amount confirmed", "Permit approved before work starts"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["APR including fees, and is it fixed?", "Any origination fee deducted from the loan?", "Any deferred interest promotion?", "Prepayment penalty?", "Soft or hard inquiry to check options?", "Minimum loan amount?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Savings", "Personal loan", "Equity loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="ev-charger-quote-financing-worksheet", blog="/blog/ev-charger-financing/", pages=6,
+    spec=dict(title="EV Charger Installation Quote and Financing Worksheet", tag="EV charger worksheet", kicker="Free worksheet · EV charger quotes and financing",
+              title_lines=["EV Charger Quote", "and Financing Worksheet"],
+              subtitle="Check your panel and wiring run, log permit and incentive questions, compare three electrician quotes and plan how to pay.",
+              inside=["Panel and wiring run checklist", "Permit and incentive check", "Quote comparison table", "Balance calculator", "Fit check", "Lender questions and decision"], body=body_ev),
+    headline="Compare EV charger quotes and <em>plan the payment</em>",
+    pitch="A free fillable worksheet for a home EV charger project: check your panel and wiring run, log permit and incentive questions, compare three electrician quotes line by line, and decide how to pay.",
+    bullets=["Panel and wiring run checklist", "Permit and incentive check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
+))
