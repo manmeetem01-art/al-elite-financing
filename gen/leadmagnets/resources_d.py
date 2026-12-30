@@ -977,3 +977,40 @@ RESOURCES.append(dict(
     pitch="A free fillable worksheet for a home EV charger project: check your panel and wiring run, log permit and incentive questions, compare three electrician quotes line by line, and decide how to pay.",
     bullets=["Panel and wiring run checklist", "Permit and incentive check", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
 ))
+
+
+def body_termite(d):
+    d.section("Signs and affected areas", "Step 1 of 5")
+    d.fields([("Where signs were found", None), ("Type of signs (mud tubes, swarmers, damaged wood)", None), ("Date first noticed", None), ("Home size (sq ft)", None), ("Total budget", None)])
+    d.tick_grid(["Photos taken", "Moisture source checked", "Crawl space inspected", "Attic inspected", "Existing termite bond checked", "Damage assessment requested"])
+    d.callout("Tip", "Treatment stops the termites but does not repair damage. Ask for a written damage assessment and separate repair quotes.")
+
+    d.section("Treatment method comparison", "Step 2 of 5")
+    d.table(["Method", "Suits", "Price quoted", "Warranty"], ["Liquid barrier treatment", "Bait stations", "Tenting (fumigation)", "Heat treatment", "Spot treatment"])
+    d.calc([("A", "Treatment cost", None, False), ("B", "Damage repair estimate", None, False), ("C", "Re-inspection or bond fee", None, False), ("D", "Total project cost  =  A + B + C", None, True)])
+
+    d.section("Compare three quotes", "Step 3 of 5")
+    d.table(["Line", "Quote 1", "Quote 2", "Quote 3"], ["Company and license no.", "Method recommended", "Areas treated", "Inspection included?", "Damage assessment in writing?", "Repairs included?", "Total price", "Warranty or bond terms", "Re-inspection schedule", "Start date and duration", "Insured? (Y/N)", "Finance offered"])
+    d.callout("Ask", "What does the warranty or bond cover, and does it include repair of new damage?")
+
+    d.section("How to pay the balance", "Step 4 of 5")
+    d.table(["Option", "APR incl. fees", "Term", "Monthly", "Total repaid", "Funds in (days)"], ["Savings", "Own unsecured loan", "Home equity loan / HELOC", "Company lender plan", "Phase the repairs"])
+    d.h2("Speed check")
+    d.check(["Treatment can start within days", "Loan funds fast enough", "Deposit amount confirmed", "Repairs scheduled separately"])
+
+    d.section("Questions and decision", "Step 5 of 5")
+    d.check(["APR including fees, and is it fixed?", "How quickly can the loan fund?", "Any origination fee deducted from the loan?", "Any deferred interest promotion?", "Prepayment penalty?", "Soft or hard inquiry to check options?"])
+    d.tick_grid(["Quote 1", "Quote 2", "Quote 3", "Savings", "Personal loan", "Equity loan"])
+    d.multi("Decision, dates and notes", 56)
+    d.cta("Ready to compare financing?", "alelitefinancing.com/home-improvement-financing/ reaches lenders who fund home projects in your state, soft-inquiry options first. Or call (888) 968-0079.")
+
+RESOURCES.append(dict(
+    slug="termite-treatment-quote-financing-worksheet", blog="/blog/termite-treatment-financing/", pages=6,
+    spec=dict(title="Termite Treatment and Repair Quote Worksheet", tag="Termite worksheet", kicker="Free worksheet · termite quotes and financing",
+              title_lines=["Termite Treatment and", "Repair Quote Worksheet"],
+              subtitle="Log the signs and affected areas, compare treatment methods and three company quotes, and plan how to pay for treatment and repairs.",
+              inside=["Signs and affected areas log", "Treatment method comparison", "Quote comparison table", "Project cost calculator", "Speed check", "Lender questions and decision"], body=body_termite),
+    headline="Compare termite quotes and <em>plan how to pay</em>",
+    pitch="A free fillable worksheet for a termite problem: log the signs and areas affected, compare treatment methods and three company quotes line by line, plan the repair budget, and decide how to pay.",
+    bullets=["Signs and affected areas log", "Treatment method comparison", "Quote comparison on 12 lines", "Pay-the-balance decision guide"],
+))

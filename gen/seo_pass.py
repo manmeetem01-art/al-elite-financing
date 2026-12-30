@@ -147,6 +147,13 @@ S = {
     "sunrun_ev": ("Sunrun: how much to install an EV charger", "https://www.sunrun.com/go-solar-center/solar-articles/how-much-to-install-ev-charger-at-home"),
     "irs_30c": ("IRS: alternative fuel vehicle refueling property credit", "https://www.irs.gov/credits-deductions/alternative-fuel-vehicle-refueling-property-credit"),
     "afdc_30c": ("DOE AFDC: alternative fuel infrastructure tax credit", "https://afdc.energy.gov/laws/10513"),
+    "angi_termite_tent": ("Angi: termite tenting cost", "https://www.angi.com/articles/termite-tenting-cost.htm"),
+    "angi_termite_repair": ("Angi: termite damage repair cost", "https://www.angi.com/articles/termite-damage-repair-cost.htm"),
+    "tioh_termite": ("This Old House: termite treatment cost", "https://www.thisoldhouse.com/pest-control/reviews/termite-treatment-cost"),
+    "homeadvisor_termite": ("HomeAdvisor: termite treatment cost", "https://homeadvisor.com/cost/environmental-safety/hire-a-termite-control-service"),
+    "nerdwallet_termite": ("NerdWallet: does home insurance cover termite damage", "https://www.nerdwallet.com/insurance/homeowners/learn/does-homeowners-insurance-cover-termite-damage"),
+    "insurance_com_termite": ("Insurance.com: does homeowners insurance cover termite damage", "https://www.insurance.com/home-and-renters-insurance/coverage/does-homeowners-insurance-cover-termite-damage"),
+    "geico_termite": ("GEICO: does homeowners insurance cover termite damage", "https://www.geico.com/information/aboutinsurance/homeowners/does-homeowners-insurance-cover-termite-damage/"),
     "angi_insul": ("Angi: insulation installation cost", "https://www.angi.com/articles/how-much-does-insulation-cost.htm"),
     "fixr_insul": ("Fixr: cost to insulate a home", "https://www.fixr.com/costs/room-insulation"),
     "es_seal": ("ENERGY STAR: why seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate/why-seal-and-insulate"),
@@ -209,6 +216,7 @@ PAGE_SOURCES = {
     "/blog/stair-lift-financing/": ["angi_stair", "angi_curved", "modernize_stair", "homeguide_stair", "ncoa_stair", "ca_stair_ins", "aarp_home_safety", "va_hisa", "irs_p502", "aarp_med_tax", "latestcost_stair"],
     "/blog/pergola-financing/": ["angi_pergola", "angi_motor_pergola", "lawnlove_pergola", "fixr_pergola", "bobvila_pergola", "homelight_pergola", "signal_pergola", "flex_pergola", "ftc_contractor"],
     "/blog/ev-charger-financing/": ["angi_ev", "angi_ev_diy", "qmerit_ev", "energysage_ev", "solarcom_ev", "sunrun_ev", "irs_30c", "afdc_30c", "ftc_contractor"],
+    "/blog/termite-treatment-financing/": ["angi_termite_tent", "angi_termite_repair", "tioh_termite", "homeadvisor_termite", "nerdwallet_termite", "insurance_com_termite", "geico_termite", "ftc_contractor"],
     "/blog/insulation-financing/": ["angi_insul", "fixr_insul", "es_seal", "es_seal_method", "irs_25c", "ftc_contractor"],
     "/blog/hot-tub-financing-how-it-works/": ["ha_hottub", "angi_hottub_wiring", "angi_hottub_run", "angi_swimspa", "angi_inground_tub", "ftc_contractor"],
     "/blog/landscaping-companies-that-offer-financing/": ["ha_landscape", "angi_hardscape", "angi_retaining", "ftc_contractor"],
@@ -448,6 +456,9 @@ def apply(pages_by_path):
     EV = ("EV charger financing", "/blog/ev-charger-financing/")
     for _ep in ["/home-improvement-financing/", "/solar-financing/", "/generator-financing/", "/blog/whole-house-generator-cost/"]:
         add_related(_ep, EV)
+    TM = ("Termite treatment financing", "/blog/termite-treatment-financing/")
+    for _tp in ["/home-improvement-financing/", "/foundation-repair-financing/", "/blog/mold-remediation-financing/", "/blog/basement-waterproofing-financing/"]:
+        add_related(_tp, TM)
     GD = ("Garage door companies that offer financing", "/blog/garage-door-companies-that-offer-financing/")
     for _gp in ("/garage-door-financing/", "/window-financing/", "/siding-financing/", "/home-improvement-financing/", "/blog/window-companies-that-offer-financing/"):
         add_related(_gp, GD)
